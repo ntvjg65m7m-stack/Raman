@@ -3,161 +3,422 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وەرگێڕان — هەمی زمان</title>
+  <title>Raman Translate — Raman Abdullkerim</title>
   <style>
-    :root { --bg: #0f1115; --card: #181b22; --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .app { max-width: 540px; margin: 0 auto; display: grid; gap: 12px; }
-    .bar { display: flex; gap: 8px; align-items: center; }
-    select, button { background: var(--card); color: var(--text); border: 1px solid #2a2f3a; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
-    select { flex: 1; }
-    button.primary { background: var(--accent); border: none; font-weight: 600; width: 100%; cursor: pointer; }
-    textarea { width: 100%; min-height: 130px; background: var(--card); color: var(--text); border: 1px solid #2a2f3a; border-radius: 12px; padding: 12px; font-size: 16px; resize: vertical; }
-    .out { background: var(--card); border: 1px solid #2a2f3a; border-radius: 12px; padding: 12px; min-height: 110px; font-size: 16px; white-space: pre-wrap; }
-    .muted { color: var(--muted); font-size: 13px; text-align: right; }
-    .history { display: grid; gap: 8px; }
-    .item { background: #13161c; border: 1px solid #232833; border-radius: 10px; padding: 10px; font-size: 14px; }
+    :root {
+      --bg: #0e1014;
+      --card: #161920;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262b36;
+      --accent: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .app-header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    select, textarea, button, input[type="file"], input[type="search"] {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #101318;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    select { flex: 1; min-width: 170px; }
+    input[type="search"] { flex: 1; min-width: 180px; }
+    textarea {
+      width: 100%;
+      min-height: 115px;
+      resize: vertical;
+    }
+    button { cursor: pointer; }
+    button.primary {
+      background: var(--accent);
+      color: #0e1014;
+      font-weight: 600;
+    }
+    video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #000;
+      display: none;
+      margin-top: 10px;
+    }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .creator-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .creator-footer h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .creator-footer p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .profile-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pill {
+      font-size: 12px;
+      color: var(--text);
+      background: #101318;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .actions a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="bar">
-      <select id="srcLang" onchange="applyDir()">
-        <option value="ku" selected>کوردی (بادینی/سۆرانی)</option>
-        <option value="auto">ئۆتۆماتیکی (Auto)</option>
-        <option value="ar">عەرەبی</option>
-        <option value="tr">تورکی</option>
-        <option value="en">ئینگلیزی</option>
-        <option value="fa">فارسی</option>
-        <option value="fr">فەرەنسی</option>
-        <option value="de">ئەڵمانی</option>
-        <option value="es">ئیسپانی</option>
-        <option value="it">ئیتالی</option>
-        <option value="ru">ڕووسی</option>
-        <option value="zh">چینی</option>
-        <option value="ja">ژاپۆنی</option>
-        <option value="ko">کۆری</option>
-        <option value="hi">هیندی</option>
-        <option value="ur">ئۆردو</option>
-        <option value="pt">پورتوگالی</option>
-        <option value="nl">هۆڵەندی</option>
-        <option value="sv">سوێدی</option>
-        <option value="az">ئازەربایجانی</option>
-      </select>
+  <div class="wrap">
+    <main class="card">
+      <div class="app-header">
+        <h1>Raman Translate</h1>
+      </div>
 
-      <button onclick="swapLangs()" aria-label="گۆڕین">⇄</button>
+      <div class="row">
+        <input id="langSearch" type="search" placeholder="گەڕان بۆ زمانێ (بۆ نموونە: Kurdish, Arabic, French, Japanese)..." />
+        <button id="swapBtn" type="button">گوهۆڕین ⇄</button>
+      </div>
 
-      <select id="dstLang" onchange="applyDir()">
-        <option value="en" selected>ئینگلیزی</option>
-        <option value="ku">کوردی (بادینی/سۆرانی)</option>
-        <option value="ar">عەرەبی</option>
-        <option value="tr">تورکی</option>
-        <option value="fa">فارسی</option>
-        <option value="fr">فەرەنسی</option>
-        <option value="de">ئەڵمانی</option>
-        <option value="es">ئیسپانی</option>
-        <option value="it">ئیتالی</option>
-        <option value="ru">ڕووسی</option>
-        <option value="zh">چینی</option>
-        <option value="ja">ژاپۆنی</option>
-        <option value="ko">کۆری</option>
-        <option value="hi">هیندی</option>
-        <option value="ur">ئۆردو</option>
-        <option value="pt">پورتوگالی</option>
-        <option value="nl">هۆڵەندی</option>
-        <option value="sv">سوێدی</option>
-        <option value="az">ئازەربایجانی</option>
-      </select>
-    </div>
+      <div class="row">
+        <select id="sourceLang"></select>
+        <select id="targetLang"></select>
+      </div>
 
-    <textarea id="inputText" dir="rtl" placeholder="تێکستی ب هەر زمانەکی بنڤیسە..."></textarea>
-    <button class="primary" onclick="translateText()">وەرگێڕان</button>
+      <textarea id="input" placeholder="دەق بنووسە یان فایل/ژێرنووسی ڤیدیۆ هەڵبژێرە..."></textarea>
 
-    <div class="muted">ئەنجام:</div>
-    <div id="outputText" class="out" dir="ltr"></div>
-    <button onclick="copyOut()">کۆپیکرنا ئەنجامی</button>
+      <div class="row" style="margin-top: 10px;">
+        <input id="mediaInput" type="file" accept=".txt,.srt,.vtt,.md,video/*" />
+        <button id="translateBtn" class="primary" type="button">وەرگێڕان</button>
+        <button id="clearBtn" type="button">پاککردنەوە</button>
+      </div>
 
-    <div class="muted">مێژوو:</div>
-    <div id="history" class="history"></div>
+      <video id="videoPlayer" controls></video>
+
+      <textarea id="output" readonly placeholder="وەرگێڕان لێرە دەردەکەوێت..."></textarea>
+
+      <div class="row" style="margin-top: 10px;">
+        <button id="speakBtn" class="primary" type="button">خوێندنەوە بە دەنگ</button>
+        <button id="stopBtn" type="button">ڕاگرتن</button>
+        <button id="downloadBtn" type="button">داگرتنی وەرگێڕان</button>
+        <button id="copyBtn" type="button">کۆپی</button>
+      </div>
+
+      <div id="status" class="status">ئامادەیە.</div>
+    </main>
+
+    <footer class="card creator-footer">
+      <div>
+        <h3>Raman Abdullkerim</h3>
+        <p>دروستکەری Raman Translate · وێب-ئەپی وەرگێڕانی سادە و تاریک</p>
+        <div class="profile-meta">
+          <span class="pill">زاخۆ</span>
+          <span class="pill">تەمەن: ١٧ سال</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="copySiteLinkBtn" type="button">کۆپیکردنی لینک</button>
+        <a href="https://www.tiktok.com/@ram4aan" target="_blank" rel="noopener">TikTok: @ram4aan</a>
+      </div>
+    </footer>
   </div>
 
   <script>
-    const RTL_LANGS = new Set(['ku', 'ckb', 'kmr', 'ar', 'fa', 'ur', 'he', 'ps', 'sd', 'ug']);
+    const LANGUAGES = [
+      ["auto", "خۆکار / Auto"],
+      ["ku", "کوردی (Kurdish)"],
+      ["ar", "العربية (Arabic)"],
+      ["en", "English"],
+      ["tr", "Türkçe (Turkish)"],
+      ["fa", "فارسی (Persian)"],
+      ["ur", "اردو (Urdu)"],
+      ["fr", "Français (French)"],
+      ["de", "Deutsch (German)"],
+      ["es", "Español (Spanish)"],
+      ["it", "Italiano (Italian)"],
+      ["pt", "Português (Portuguese)"],
+      ["ru", "Русский (Russian)"],
+      ["uk", "Українська (Ukrainian)"],
+      ["zh-CN", "中文简体 (Chinese Simplified)"],
+      ["zh-TW", "中文繁體 (Chinese Traditional)"],
+      ["ja", "日本語 (Japanese)"],
+      ["ko", "한국어 (Korean)"],
+      ["hi", "हिन्दी (Hindi)"],
+      ["bn", "বাংলা (Bengali)"],
+      ["nl", "Nederlands (Dutch)"],
+      ["sv", "Svenska (Swedish)"],
+      ["no", "Norsk (Norwegian)"],
+      ["da", "Dansk (Danish)"],
+      ["fi", "Suomi (Finnish)"],
+      ["pl", "Polski (Polish)"],
+      ["cs", "Čeština (Czech)"],
+      ["ro", "Română (Romanian)"],
+      ["el", "Ελληνικά (Greek)"],
+      ["he", "עברית (Hebrew)"],
+      ["th", "ไทย (Thai)"],
+      ["vi", "Tiếng Việt (Vietnamese)"],
+      ["id", "Bahasa Indonesia"],
+      ["ms", "Bahasa Melayu"],
+      ["sw", "Kiswahili"],
+      ["az", "Azərbaycan"],
+      ["hy", "Հայերեն (Armenian)"],
+      ["ka", "ქართული (Georgian)"],
+      ["sr", "Српски (Serbian)"],
+      ["hr", "Hrvatski (Croatian)"],
+      ["bg", "Български (Bulgarian)"],
+      ["hu", "Magyar (Hungarian)"],
+      ["uk", "Українська"]
+    ];
 
-    const srcEl = document.getElementById('srcLang');
-    const dstEl = document.getElementById('dstLang');
-    const inEl = document.getElementById('inputText');
-    const outEl = document.getElementById('outputText');
+    const RTL_CODES = new Set(["ar", "ku", "fa", "ur", "he"]);
+    const SITE_URL = window.location.href;
 
-    function applyDir() {
-      const src = srcEl.value;
-      const dst = dstEl.value;
-      inEl.dir = (src === 'auto' || RTL_LANGS.has(src)) ? 'rtl' : 'ltr';
-      outEl.dir = RTL_LANGS.has(dst) ? 'rtl' : 'ltr';
+    const inputEl = document.getElementById("input");
+    const outputEl = document.getElementById("output");
+    const sourceLangEl = document.getElementById("sourceLang");
+    const targetLangEl = document.getElementById("targetLang");
+    const langSearchEl = document.getElementById("langSearch");
+    const mediaInputEl = document.getElementById("mediaInput");
+    const videoPlayerEl = document.getElementById("videoPlayer");
+    const statusEl = document.getElementById("status");
+
+    let lastFileExt = ".txt";
+
+    function fillSelects(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const prevSrc = sourceLangEl.value || "en";
+      const prevTgt = targetLangEl.value || "ku";
+
+      const filtered = LANGUAGES.filter(([code, label]) =>
+        !q || code.toLowerCase().includes(q) || label.toLowerCase().includes(q)
+      );
+      const list = filtered.length ? filtered : LANGUAGES;
+
+      sourceLangEl.innerHTML = list.map(([c, l]) => `<option value="${c}">${l}</option>`).join("");
+      targetLangEl.innerHTML = list
+        .filter(([c]) => c !== "auto")
+        .map(([c, l]) => `<option value="${c}">${l}</option>`)
+        .join("");
+
+      sourceLangEl.value = list.some(([c]) => c === prevSrc) ? prevSrc : list[0][0];
+      targetLangEl.value = targetLangEl.querySelector(`option[value="${prevTgt}"]`) ? prevTgt : "ku";
+      applyDirs();
     }
 
-    function swapLangs() {
-      if (srcEl.value === 'auto') return;
-      const tmp = srcEl.value;
-      srcEl.value = dstEl.value;
-      dstEl.value = tmp;
-      applyDir();
+    function applyDirs() {
+      const srcBase = sourceLangEl.value.split("-")[0];
+      const tgtBase = targetLangEl.value.split("-")[0];
+      inputEl.dir = RTL_CODES.has(srcBase) ? "rtl" : "ltr";
+      outputEl.dir = RTL_CODES.has(tgtBase) ? "rtl" : "ltr";
     }
 
-    async function translateText() {
-      const text = inEl.value.trim();
-      if (!text) return;
+    fillSelects();
+    langSearchEl.addEventListener("input", () => fillSelects(langSearchEl.value));
+    sourceLangEl.addEventListener("change", applyDirs);
+    targetLangEl.addEventListener("change", applyDirs);
 
-      const src = srcEl.value;
-      const dst = dstEl.value;
-      outEl.textContent = 'چاوەڕێ بە...';
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      if (sourceLangEl.value === "auto") return;
+      const tmp = sourceLangEl.value;
+      sourceLangEl.value = targetLangEl.value;
+      targetLangEl.value = tmp;
+      applyDirs();
+    });
 
-      const apiSrc = src === 'auto' ? 'autodetect' : (src === 'ku' ? 'ckb' : src);
-      const apiDst = dst === 'ku' ? 'ckb' : dst;
+    async function translateChunk(text, pair) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      return data?.responseData?.translatedText || text;
+    }
 
-      try {
-        const pair = `${apiSrc}|${apiDst}`;
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
-        const res = await fetch(url);
+    async function translateAll() {
+      const raw = inputEl.value.trim();
+      if (!raw) return;
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const src = sourceLangEl.value === "auto" ? "en" : sourceLangEl.value;
+      const tgt = targetLangEl.value;
+      const pair = `${src}|${tgt}`;
+      const lines = raw.split(/\r?\n/);
+      const result = [];
 
-        const data = await res.json();
-        const translated = data?.responseData?.translatedText;
-        const status = data?.responseStatus;
+      statusEl.textContent = "خەریکی وەرگێڕانە...";
 
-        if (!translated || status !== 200 || /INVALID LANGUAGE PAIR|MYMEMORY WARNING/i.test(translated)) {
-          outEl.textContent = `ئەڤ API-ە بۆ (${src} → ${dst}) پشتەڤانی ناکەت یان سنوور تژییە.\nوەڵام: ${translated || status}`;
-          return;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const isTimingOrIndex =
+          /^\d+$/.test(line.trim()) ||
+          /-->/.test(line) ||
+          line.trim() === "WEBVTT" ||
+          !line.trim();
+
+        if (isTimingOrIndex) {
+          result.push(line);
+        } else {
+          try {
+            result.push(await translateChunk(line.slice(0, 450), pair));
+          } catch {
+            result.push(line);
+          }
         }
-
-        outEl.textContent = translated;
-        saveHistory(`${text} → ${translated}`);
-      } catch (err) {
-        outEl.textContent = `وەرگێڕان سەرنەکەفت (${err.message}). پشتڕاست بە کو ئینتەرنێت هەیە و ب Safari ڤەکریە.`;
       }
+
+      outputEl.value = result.join("\n");
+      statusEl.textContent = "وەرگێڕان تەواو بوو.";
     }
 
-    function copyOut() {
-      if (!outEl.textContent) return;
-      navigator.clipboard?.writeText(outEl.textContent);
+    mediaInputEl.addEventListener("change", async () => {
+      const file = mediaInputEl.files?.[0];
+      if (!file) return;
+
+      if (file.type.startsWith("video/")) {
+        videoPlayerEl.src = URL.createObjectURL(file);
+        videoPlayerEl.style.display = "block";
+        lastFileExt = ".srt";
+        statusEl.textContent = "ڤیدیۆ بارکرا. بۆ وەرگێڕانی دەقەکەی، فایلی .srt یان .txt هەڵبژێرە.";
+        return;
+      }
+
+      videoPlayerEl.style.display = "none";
+      const dot = file.name.lastIndexOf(".");
+      lastFileExt = dot >= 0 ? file.name.slice(dot).toLowerCase() : ".txt";
+      inputEl.value = await file.text();
+      await translateAll();
+    });
+
+    document.getElementById("translateBtn").addEventListener("click", translateAll);
+
+    function pickVoice(lang) {
+      const voices = window.speechSynthesis?.getVoices?.() || [];
+      const base = lang.toLowerCase().split("-")[0];
+      return (
+        voices.find(v => v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
+        voices.find(v => v.lang.toLowerCase().startsWith(base)) ||
+        (base === "ku" ? voices.find(v => v.lang.toLowerCase().startsWith("ar")) : null) ||
+        null
+      );
     }
 
-    function saveHistory(entry) {
-      const list = JSON.parse(localStorage.getItem('tr_hist_all') || '[]');
-      list.unshift(entry);
-      localStorage.setItem('tr_hist_all', JSON.stringify(list.slice(0, 20)));
-      renderHistory();
-    }
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      const text = outputEl.value.trim();
+      if (!text || !("speechSynthesis" in window)) {
+        statusEl.textContent = "دەق یان پشتگیریی دەنگ لەم ئامێرەدا نییە.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice(targetLangEl.value);
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+        statusEl.textContent = `دەخوێنرێتەوە (${voice.lang})...`;
+      } else {
+        utter.lang = targetLangEl.value;
+        statusEl.textContent = "دەخوێنرێتەوە (دەنگێ تایبەت بۆ ئەم زمانە ل مۆبایلێ نینە)...";
+      }
+      window.speechSynthesis.speak(utter);
+    });
 
-    function renderHistory() {
-      const list = JSON.parse(localStorage.getItem('tr_hist_all') || '[]');
-      document.getElementById('history').innerHTML = list.map(x => `<div class="item">${x}</div>`).join('');
-    }
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        statusEl.textContent = "خوێندنەوە ڕاگیرا.";
+      }
+    });
 
-    applyDir();
-    renderHistory();
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!outputEl.value.trim()) return;
+      const ext = [".srt", ".vtt", ".txt", ".md"].includes(lastFileExt) ? lastFileExt : ".txt";
+      const blob = new Blob([outputEl.value], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `raman-translate${ext}`;
+      a.click();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!outputEl.value.trim()) return;
+      await navigator.clipboard.writeText(outputEl.value);
+      statusEl.textContent = "وەرگێڕان کۆپی کرا.";
+    });
+
+    document.getElementById("copySiteLinkBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(SITE_URL);
+      statusEl.textContent = "لینکی Raman Translate کۆپی کرا.";
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      inputEl.value = "";
+      outputEl.value = "";
+      mediaInputEl.value = "";
+      videoPlayerEl.removeAttribute("src");
+      videoPlayerEl.style.display = "none";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      statusEl.textContent = "پاک کرایەوە.";
+    });
   </script>
 </body>
 </html>
