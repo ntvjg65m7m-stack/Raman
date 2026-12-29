@@ -3,422 +3,833 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raman Translate — Raman Abdullkerim</title>
+  <title>Raman Translation</title>
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='22%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%232563eb' stop-opacity='.4'/%3E%3Cstop offset='60%25' stop-color='%230b0f17'/%3E%3Cstop offset='100%25' stop-color='%2305070c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='244' r='124' fill='%23121826' stroke='%2360a5fa' stroke-width='8'/%3E%3Cg stroke='%23fff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M188 218h70M223 192v26c0 36-20 62-46 78'/%3E%3Cpath d='M286 296l38-96 38 96M299 266h52'/%3E%3C/g%3E%3Ctext x='256' y='438' text-anchor='middle' fill='%23eef2f7' font-family='system-ui,sans-serif' font-size='38' font-weight='800'%3ERAMAN%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230b0f17'/%3E%3Ccircle cx='256' cy='244' r='124' fill='%23121826' stroke='%2360a5fa' stroke-width='8'/%3E%3Ctext x='256' y='278' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='96' font-weight='800'%3ER%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0e1014;
-      --card: #161920;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #262b36;
-      --accent: #e5e7eb;
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182133;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --border: #263247;
+      --accent: #3b82f6;
+      --nav-bg: #050505;
+      --nav-border: #191919;
+      --nav-icon: #ffffff;
+      --mood-glow: rgba(59, 130, 246, 0.14);
     }
+
+    body[data-theme="light"] {
+      --bg: #f3f5f9;
+      --panel: #ffffff;
+      --panel-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #526075;
+      --border: #d8e0ec;
+      --accent: #2563eb;
+      --nav-bg: #07090d;
+      --nav-border: #1b212c;
+      --nav-icon: #ffffff;
+      --mood-glow: rgba(37, 99, 235, 0.08);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, var(--mood-glow), transparent 55%), var(--bg);
       color: var(--text);
-      padding: 16px;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      transition: background 0.35s ease, color 0.25s ease;
     }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .app-header {
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      backdrop-filter: blur(10px);
+      padding: 13px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
+    .brand { font-weight: 800; font-size: 1.06rem; letter-spacing: 0.2px; }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    main { width: 100%; max-width: 920px; margin: 16px auto; padding: 0 14px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
-    .app-header h1 {
-      margin: 0;
-      font-size: 20px;
-    }
+
     .row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       gap: 10px;
-      flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    select, textarea, button, input[type="file"], input[type="search"] {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #101318;
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-    select { flex: 1; min-width: 170px; }
-    input[type="search"] { flex: 1; min-width: 180px; }
-    textarea {
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .row, .grid-2 { grid-template-columns: 1fr; } }
+
+    select, input[type="search"], textarea {
       width: 100%;
-      min-height: 115px;
-      resize: vertical;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
-    button { cursor: pointer; }
-    button.primary {
+
+    select:focus, input[type="search"]:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 138px; resize: vertical; line-height: 1.65; }
+
+    .swap {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button.btn {
       background: var(--accent);
-      color: #0e1014;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 0.88rem;
       font-weight: 600;
     }
-    video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
+    button.btn.secondary {
+      background: var(--panel-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: #000;
-      display: none;
-      margin-top: 10px;
+      font-weight: 500;
     }
-    .status {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    .creator-footer {
+
+    .item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .creator-footer h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-    }
-    .creator-footer p {
-      margin: 0;
+    .item small { color: var(--muted); display: block; margin-top: 4px; }
+
+    .mini-del {
+      background: transparent;
+      border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
     }
-    .profile-meta {
+
+    .profile-hero {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .pill {
-      font-size: 12px;
-      color: var(--text);
-      background: #101318;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .actions {
+    .profile-logo { width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0; }
+
+    .profile-row {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
     }
-    .actions a {
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 8px 11px;
-      border-radius: 9px;
-      font-size: 13px;
+    .profile-row:last-child { border-bottom: none; }
+    .profile-row span { color: var(--muted); }
+    .profile-row a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--border); }
+
+    .setting-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.88rem; }
+    .setting-group { margin-bottom: 14px; }
+    .status { font-size: 0.84rem; color: var(--muted); margin-top: 9px; }
+
+    .cinema-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #05070c;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 1200;
     }
+    .cinema-backdrop.active { display: flex; }
+    .cinema-text { font-size: clamp(1.6rem, 4.5vw, 3rem); font-weight: 800; max-width: 860px; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70px;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--nav-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 900;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 20%;
+      height: 18px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateX(0%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-indicator::after {
+      content: "";
+      width: 68px;
+      height: 18px;
+      background: #ffffff;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      color: var(--nav-icon);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      padding: 6px 2px;
+    }
+    .nav-btn.active { opacity: 1; transform: translateY(2px); }
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-label { font-size: 0.66rem; line-height: 1; white-space: nowrap; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <main class="card">
-      <div class="app-header">
-        <h1>Raman Translate</h1>
-      </div>
+<body data-theme="dark">
+  <header>
+    <div class="brand-wrap">
+      <svg class="brand-logo" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <radialGradient id="hdrGlow" cx="50%" cy="22%" r="65%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#0b0f17" stop-opacity="1" />
+          </radialGradient>
+        </defs>
+        <rect width="512" height="512" rx="124" fill="url(#hdrGlow)" />
+        <circle cx="256" cy="256" r="142" fill="#121826" stroke="#60a5fa" stroke-width="14" />
+        <g stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M180 228h78M219 198v30c0 42-22 72-52 90" />
+          <path d="M286 318l44-112 44 112M301 284h58" />
+        </g>
+      </svg>
+      <div class="brand">Raman Translation</div>
+    </div>
+    <span id="moodBadge" class="pill">هەست: ئاسایی</span>
+  </header>
 
-      <div class="row">
-        <input id="langSearch" type="search" placeholder="گەڕان بۆ زمانێ (بۆ نموونە: Kurdish, Arabic, French, Japanese)..." />
-        <button id="swapBtn" type="button">گوهۆڕین ⇄</button>
+  <main>
+    <section id="tab-translate" class="card">
+      <div style="margin-bottom: 10px;">
+        <input id="langSearch" type="search" placeholder="گەڕان بۆ هەر زمانەکێ..." />
       </div>
 
       <div class="row">
         <select id="sourceLang"></select>
+        <button id="swapBtn" class="swap" type="button" aria-label="Swap">⇄</button>
         <select id="targetLang"></select>
       </div>
 
-      <textarea id="input" placeholder="دەق بنووسە یان فایل/ژێرنووسی ڤیدیۆ هەڵبژێرە..."></textarea>
-
-      <div class="row" style="margin-top: 10px;">
-        <input id="mediaInput" type="file" accept=".txt,.srt,.vtt,.md,video/*" />
-        <button id="translateBtn" class="primary" type="button">وەرگێڕان</button>
-        <button id="clearBtn" type="button">پاککردنەوە</button>
-      </div>
-
-      <video id="videoPlayer" controls></video>
-
-      <textarea id="output" readonly placeholder="وەرگێڕان لێرە دەردەکەوێت..."></textarea>
-
-      <div class="row" style="margin-top: 10px;">
-        <button id="speakBtn" class="primary" type="button">خوێندنەوە بە دەنگ</button>
-        <button id="stopBtn" type="button">ڕاگرتن</button>
-        <button id="downloadBtn" type="button">داگرتنی وەرگێڕان</button>
-        <button id="copyBtn" type="button">کۆپی</button>
-      </div>
-
-      <div id="status" class="status">ئامادەیە.</div>
-    </main>
-
-    <footer class="card creator-footer">
-      <div>
-        <h3>Raman Abdullkerim</h3>
-        <p>دروستکەری Raman Translate · وێب-ئەپی وەرگێڕانی سادە و تاریک</p>
-        <div class="profile-meta">
-          <span class="pill">زاخۆ</span>
-          <span class="pill">تەمەن: ١٧ سال</span>
+      <div class="grid-2">
+        <div>
+          <textarea id="inputText" placeholder="دەقەکەت لێرە بنووسە..."></textarea>
+          <div class="actions">
+            <button id="translateBtn" class="btn" type="button">وەرگێڕان</button>
+            <button id="clearBtn" class="btn secondary" type="button">پاککردنەوە</button>
+          </div>
+        </div>
+        <div>
+          <textarea id="outputText" readonly placeholder="وەرگێڕان لێرە دەردەکەوێت..."></textarea>
+          <div class="actions">
+            <button id="copyBtn" class="btn secondary" type="button">کۆپی</button>
+            <button id="speakBtn" class="btn secondary" type="button">خوێندنەوە</button>
+            <button id="favBtn" class="btn secondary" type="button">دڵخواز ♥</button>
+            <button id="cinemaBtn" class="btn secondary" type="button">سینەمایی</button>
+          </div>
         </div>
       </div>
-      <div class="actions">
-        <button id="copySiteLinkBtn" type="button">کۆپیکردنی لینک</button>
-        <a href="https://www.tiktok.com/@ram4aan" target="_blank" rel="noopener">TikTok: @ram4aan</a>
+      <div id="statusText" class="status">ئامادەیە.</div>
+    </section>
+
+    <section id="tab-history" class="card" style="display: none;">
+      <div class="actions" style="margin-top:0; margin-bottom:12px;">
+        <button id="clearHistoryBtn" class="btn secondary" type="button">پاککرنا مێژوویێ</button>
       </div>
-    </footer>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="tab-favorites" class="card" style="display: none;">
+      <div class="actions" style="margin-top:0; margin-bottom:12px;">
+        <button id="clearFavsBtn" class="btn secondary" type="button">پاککرنا دڵخوازان</button>
+      </div>
+      <div id="favoritesList"></div>
+    </section>
+
+    <section id="tab-settings" class="card" style="display: none;">
+      <div class="setting-group">
+        <label class="setting-label" for="themeSelect">ڕەنگی ئەپ (Theme)</label>
+        <select id="themeSelect">
+          <option value="dark">تۆخ (Dark)</option>
+          <option value="light">سپی (Light)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="uiLangSelect">زمانی ئەپ (Language)</label>
+        <select id="uiLangSelect"></select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="cipherMode">شێوازی کۆد</label>
+        <select id="cipherMode">
+          <option value="none">Normal</option>
+          <option value="morse">Morse</option>
+          <option value="reverse">Reverse</option>
+          <option value="emoji">Emoji</option>
+          <option value="latinFlip">Latin Flip</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="voiceMood">ستایلی دەنگ</label>
+        <select id="voiceMood">
+          <option value="normal">Normal (1.0x)</option>
+          <option value="romantic">Warm & Slow (0.82x)</option>
+          <option value="fast">Fast (1.25x)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="tab-me" class="card" style="display: none;">
+      <div class="profile-hero">
+        <svg class="profile-logo" viewBox="0 0 512 512" aria-label="Raman Translation Logo">
+          <defs>
+            <radialGradient id="profGlow" cx="50%" cy="22%" r="65%">
+              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#05070c" stop-opacity="1" />
+            </radialGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="url(#profGlow)" />
+          <circle cx="256" cy="242" r="128" fill="#121826" stroke="#60a5fa" stroke-width="10" />
+          <g stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M186 218h72M222 192v26c0 36-20 62-46 78" />
+            <path d="M286 296l40-100 40 100M299 266h54" />
+          </g>
+          <text x="256" y="446" text-anchor="middle" fill="#eef2f7" font-family="system-ui,sans-serif" font-size="38" font-weight="800">RAMAN</text>
+        </svg>
+        <div>
+          <h3 id="profileTitle" style="margin:0 0 4px;">دەربارەی من</h3>
+          <div style="color:var(--muted); font-size:0.86rem;">Raman Translation</div>
+        </div>
+      </div>
+
+      <div class="profile-row"><span id="lblName">ناڤ</span><strong>Raman Abdullkerim</strong></div>
+      <div class="profile-row"><span id="lblCity">جهـ</span><strong id="valCity">زاخۆ</strong></div>
+      <div class="profile-row"><span id="lblAge">تەمەن</span><strong id="valAge">١٧ ساڵ</strong></div>
+      <div class="profile-row">
+        <span>TikTok</span>
+        <a href="https://www.tiktok.com/@ram4aan" target="_blank" rel="noopener noreferrer">@ram4aan</a>
+      </div>
+      <div class="actions" style="margin-top:14px;">
+        <button id="copyHandleBtn" class="btn secondary" type="button">کۆپیکردنا @ram4aan</button>
+      </div>
+      <div id="meStatus" class="status"></div>
+    </section>
+  </main>
+
+  <div id="cinemaBackdrop" class="cinema-backdrop">
+    <div id="cinemaText" class="cinema-text"></div>
+    <div class="actions" style="margin-top:24px;">
+      <button id="exitCinemaBtn" class="btn secondary" type="button">دەرکەفتن</button>
+    </div>
   </div>
 
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="nav-indicator" id="navIndicator"></div>
+
+    <button class="nav-btn active" data-tab="tab-translate" data-index="0" type="button">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 5h7M7.5 5v2c0 3.5-1.8 6.5-4.5 8.5" />
+        <path d="M4.5 11.5c1.5 1.8 3.5 3.1 6 3.8" />
+        <path d="M13 19l4.5-10L22 19" />
+        <path d="M14.7 15.5h5.6" />
+      </svg>
+      <span class="nav-label" data-i18n="navTranslate">وەرگێڕان</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-history" data-index="1" type="button">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <span class="nav-label" data-i18n="navHistory">مێژوو</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-favorites" data-index="2" type="button">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 20.5s-7.5-4.8-9.2-9.6A5.3 5.3 0 0 1 12 6.4a5.3 5.3 0 0 1 9.2 4.5c-1.7 4.8-9.2 9.6-9.2 9.6z" />
+      </svg>
+      <span class="nav-label" data-i18n="navFav">دڵخواز</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-settings" data-index="3" type="button">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      <span class="nav-label" data-i18n="navSettings">ڕێکخستن</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-me" data-index="4" type="button">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6" />
+      </svg>
+      <span class="nav-label" data-i18n="navMe">من</span>
+    </button>
+  </nav>
+
   <script>
-    const LANGUAGES = [
-      ["auto", "خۆکار / Auto"],
-      ["ku", "کوردی (Kurdish)"],
-      ["ar", "العربية (Arabic)"],
-      ["en", "English"],
-      ["tr", "Türkçe (Turkish)"],
-      ["fa", "فارسی (Persian)"],
-      ["ur", "اردو (Urdu)"],
-      ["fr", "Français (French)"],
-      ["de", "Deutsch (German)"],
-      ["es", "Español (Spanish)"],
-      ["it", "Italiano (Italian)"],
-      ["pt", "Português (Portuguese)"],
-      ["ru", "Русский (Russian)"],
-      ["uk", "Українська (Ukrainian)"],
-      ["zh-CN", "中文简体 (Chinese Simplified)"],
-      ["zh-TW", "中文繁體 (Chinese Traditional)"],
-      ["ja", "日本語 (Japanese)"],
-      ["ko", "한국어 (Korean)"],
-      ["hi", "हिन्दी (Hindi)"],
-      ["bn", "বাংলা (Bengali)"],
-      ["nl", "Nederlands (Dutch)"],
-      ["sv", "Svenska (Swedish)"],
-      ["no", "Norsk (Norwegian)"],
-      ["da", "Dansk (Danish)"],
-      ["fi", "Suomi (Finnish)"],
-      ["pl", "Polski (Polish)"],
-      ["cs", "Čeština (Czech)"],
-      ["ro", "Română (Romanian)"],
-      ["el", "Ελληνικά (Greek)"],
-      ["he", "עברית (Hebrew)"],
-      ["th", "ไทย (Thai)"],
-      ["vi", "Tiếng Việt (Vietnamese)"],
-      ["id", "Bahasa Indonesia"],
-      ["ms", "Bahasa Melayu"],
-      ["sw", "Kiswahili"],
-      ["az", "Azərbaycan"],
-      ["hy", "Հայերեն (Armenian)"],
-      ["ka", "ქართული (Georgian)"],
-      ["sr", "Српски (Serbian)"],
-      ["hr", "Hrvatski (Croatian)"],
-      ["bg", "Български (Bulgarian)"],
-      ["hu", "Magyar (Hungarian)"],
-      ["uk", "Українська"]
+    const ALL_LANGS = [
+      { code: "auto", name: "Auto Detect", dir: "auto" },
+      { code: "ku", name: "کوردی (Kurdish)", dir: "rtl" },
+      { code: "en", name: "English", dir: "ltr" },
+      { code: "ar", name: "العربية (Arabic)", dir: "rtl" },
+      { code: "tr", name: "Türkçe (Turkish)", dir: "ltr" },
+      { code: "fa", name: "فارسی (Persian)", dir: "rtl" },
+      { code: "de", name: "Deutsch (German)", dir: "ltr" },
+      { code: "fr", name: "Français (French)", dir: "ltr" },
+      { code: "es", name: "Español (Spanish)", dir: "ltr" },
+      { code: "it", name: "Italiano (Italian)", dir: "ltr" },
+      { code: "ru", name: "Русский (Russian)", dir: "ltr" },
+      { code: "zh-CN", name: "中文 (Chinese)", dir: "ltr" },
+      { code: "ja", name: "日本語 (Japanese)", dir: "ltr" },
+      { code: "ko", name: "한국어 (Korean)", dir: "ltr" },
+      { code: "hi", name: "हिन्दी (Hindi)", dir: "ltr" },
+      { code: "ur", name: "اردو (Urdu)", dir: "rtl" },
+      { code: "pt", name: "Português (Portuguese)", dir: "ltr" },
+      { code: "nl", name: "Nederlands (Dutch)", dir: "ltr" },
+      { code: "sv", name: "Svenska (Swedish)", dir: "ltr" },
+      { code: "no", name: "Norsk (Norwegian)", dir: "ltr" },
+      { code: "da", name: "Dansk (Danish)", dir: "ltr" },
+      { code: "pl", name: "Polski (Polish)", dir: "ltr" },
+      { code: "uk", name: "Українська (Ukrainian)", dir: "ltr" },
+      { code: "el", name: "Ελληνικά (Greek)", dir: "ltr" },
+      { code: "he", name: "עברית (Hebrew)", dir: "rtl" },
+      { code: "th", name: "ไทย (Thai)", dir: "ltr" },
+      { code: "vi", name: "Tiếng Việt (Vietnamese)", dir: "ltr" },
+      { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
+      { code: "ms", name: "Bahasa Melayu", dir: "ltr" },
+      { code: "sw", name: "Kiswahili", dir: "ltr" },
+      { code: "az", name: "Azərbaycan (Azerbaijani)", dir: "ltr" },
+      { code: "hy", name: "Հայերեն (Armenian)", dir: "ltr" },
+      { code: "ka", name: "ქართული (Georgian)", dir: "ltr" }
     ];
 
-    const RTL_CODES = new Set(["ar", "ku", "fa", "ur", "he"]);
-    const SITE_URL = window.location.href;
+    const UI_PRESETS = {
+      ku: {
+        dir: "rtl", navTranslate: "وەرگێڕان", navHistory: "مێژوو", navFav: "دڵخواز", navSettings: "ڕێکخستن", navMe: "من",
+        searchPh: "گەڕان بۆ هەر زمانەکێ...", inputPh: "دەقەکەت لێرە بنووسە...", outputPh: "وەرگێڕان لێرە دەردەکەوێت...",
+        translateBtn: "وەرگێڕان", clearBtn: "پاککردنەوە", copyBtn: "کۆپی", speakBtn: "خوێندنەوە", favBtn: "دڵخواز ♥", cinemaBtn: "سینەمایی",
+        ready: "ئامادەیە.", translating: "وەردەگێڕدرێت...", done: "تەواو بوو.", error: "کێشە د وەرگێڕانێ دا چێبوو.",
+        copied: "کۆپی کرا.", savedFav: "ل دڵخوازان هاتە هەلگرتن.", clearHist: "پاککرنا مێژوویێ", clearFavs: "پاککرنا دڵخوازان",
+        emptyHist: "هیچ مێژوویەک نینە.", emptyFavs: "هیچ دڵخوازەک نینە.", del: "سڕینەوە",
+        themeLbl: "ڕەنگی ئەپ (Theme)", darkOpt: "تۆخ (Dark)", lightOpt: "سپی (Light)", langLbl: "زمانی ئەپ (Language)",
+        cipherLbl: "شێوازی کۆد", voiceLbl: "ستایلی دەنگ", profileTitle: "دەربارەی من", nameLbl: "ناڤ", cityLbl: "جهـ",
+        cityVal: "زاخۆ", ageLbl: "تەمەن", ageVal: "١٧ ساڵ", copyHandle: "کۆپیکردنا @ram4aan", handleCopied: "@ram4aan کۆپی کرا.",
+        exitCinema: "دەرکەفتن", moodNormal: "هەست: ئاسایی", moodRomantic: "هەست: ڕۆمانتیک", moodSad: "هەست: خەمگین"
+      },
+      en: {
+        dir: "ltr", navTranslate: "Translate", navHistory: "History", navFav: "Favorites", navSettings: "Settings", navMe: "Profile",
+        searchPh: "Search any language...", inputPh: "Type your text here...", outputPh: "Translation appears here...",
+        translateBtn: "Translate", clearBtn: "Clear", copyBtn: "Copy", speakBtn: "Speak", favBtn: "Favorite ♥", cinemaBtn: "Cinema",
+        ready: "Ready.", translating: "Translating...", done: "Done.", error: "Translation failed.",
+        copied: "Copied.", savedFav: "Saved to favorites.", clearHist: "Clear History", clearFavs: "Clear Favorites",
+        emptyHist: "No history yet.", emptyFavs: "No favorites yet.", del: "Delete",
+        themeLbl: "App Theme", darkOpt: "Dark", lightOpt: "Light", langLbl: "App Language",
+        cipherLbl: "Cipher Mode", voiceLbl: "Voice Style", profileTitle: "About Me", nameLbl: "Name", cityLbl: "City",
+        cityVal: "Zakho", ageLbl: "Age", ageVal: "17 years", copyHandle: "Copy @ram4aan", handleCopied: "@ram4aan copied.",
+        exitCinema: "Exit", moodNormal: "Mood: Neutral", moodRomantic: "Mood: Romantic", moodSad: "Mood: Melancholic"
+      }
+    };
 
-    const inputEl = document.getElementById("input");
-    const outputEl = document.getElementById("output");
-    const sourceLangEl = document.getElementById("sourceLang");
-    const targetLangEl = document.getElementById("targetLang");
-    const langSearchEl = document.getElementById("langSearch");
-    const mediaInputEl = document.getElementById("mediaInput");
-    const videoPlayerEl = document.getElementById("videoPlayer");
-    const statusEl = document.getElementById("status");
+    const MORSE = { a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--.." };
+    const EMOJI = ["🌙","✦","🔥","⚡","🌊","🕯️","🖤","✨"];
+    const KU_TO_LATIN = {
+      "ا":"a","ئ":"î","ب":"b","پ":"p","ت":"t","ج":"c","چ":"ç","ح":"h","خ":"x","د":"d","ر":"r","ڕ":"rr","ز":"z","ژ":"j","س":"s","ش":"ş","ع":"'","غ":"ẍ","ف":"f","ڤ":"v","ق":"q","ک":"k","گ":"g","ل":"l","ڵ":"ll","م":"m","ن":"n","و":"w","ۆ":"o","ه":"h","ە":"e","ی":"y","ێ":"ê"
+    };
 
-    let lastFileExt = ".txt";
+    const langSearch = document.getElementById("langSearch");
+    const sourceLang = document.getElementById("sourceLang");
+    const targetLang = document.getElementById("targetLang");
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const cipherMode = document.getElementById("cipherMode");
+    const voiceMood = document.getElementById("voiceMood");
+    const themeSelect = document.getElementById("themeSelect");
+    const uiLangSelect = document.getElementById("uiLangSelect");
+    const statusText = document.getElementById("statusText");
+    const moodBadge = document.getElementById("moodBadge");
+    const navButtons = [...document.querySelectorAll(".nav-btn")];
+    const navIndicator = document.getElementById("navIndicator");
 
-    function fillSelects(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const prevSrc = sourceLangEl.value || "en";
-      const prevTgt = targetLangEl.value || "ku";
+    const loadList = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+    const saveList = (k, v) => localStorage.setItem(k, JSON.stringify(v.slice(0, 50)));
 
-      const filtered = LANGUAGES.filter(([code, label]) =>
-        !q || code.toLowerCase().includes(q) || label.toLowerCase().includes(q)
-      );
-      const list = filtered.length ? filtered : LANGUAGES;
+    let currentMoodKey = "moodNormal";
+    let currentUiLang = localStorage.getItem("raman_ui_lang") || "ku";
+    let currentTheme = localStorage.getItem("raman_theme") || "dark";
 
-      sourceLangEl.innerHTML = list.map(([c, l]) => `<option value="${c}">${l}</option>`).join("");
-      targetLangEl.innerHTML = list
-        .filter(([c]) => c !== "auto")
-        .map(([c, l]) => `<option value="${c}">${l}</option>`)
+    function getUiStrings(lang) {
+      if (UI_PRESETS[lang]) return UI_PRESETS[lang];
+      const meta = ALL_LANGS.find(l => l.code === lang);
+      return { ...UI_PRESETS.en, dir: meta ? meta.dir : "ltr" };
+    }
+
+    function populateUiLangSelect() {
+      const uiLangs = ALL_LANGS.filter(l => l.code !== "auto");
+      uiLangSelect.innerHTML = uiLangs
+        .map(l => `<option value="${l.code}">${l.name}</option>`)
+        .join("");
+      if (!uiLangs.some(l => l.code === currentUiLang)) currentUiLang = "ku";
+      uiLangSelect.value = currentUiLang;
+    }
+
+    function populateLangSelects(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const matched = q
+        ? ALL_LANGS.filter(l => l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q))
+        : ALL_LANGS;
+
+      const srcList = matched.length ? matched : ALL_LANGS;
+      const tgtMatched = matched.filter(l => l.code !== "auto");
+      const tgtList = tgtMatched.length ? tgtMatched : ALL_LANGS.filter(l => l.code !== "auto");
+
+      const prevSrc = sourceLang.value || "ku";
+      const prevTgt = targetLang.value || "en";
+
+      sourceLang.innerHTML = srcList
+        .map(l => `<option value="${l.code}">${l.name}</option>`)
+        .join("");
+      targetLang.innerHTML = tgtList
+        .map(l => `<option value="${l.code}">${l.name}</option>`)
         .join("");
 
-      sourceLangEl.value = list.some(([c]) => c === prevSrc) ? prevSrc : list[0][0];
-      targetLangEl.value = targetLangEl.querySelector(`option[value="${prevTgt}"]`) ? prevTgt : "ku";
-      applyDirs();
+      sourceLang.value = srcList.some(l => l.code === prevSrc) ? prevSrc : srcList[0].code;
+      targetLang.value = tgtList.some(l => l.code === prevTgt) ? prevTgt : tgtList[0].code;
+
+      if (q && matched.length) {
+        const firstNonAuto = matched.find(l => l.code !== "auto") || matched[0];
+        if (document.activeElement !== sourceLang) sourceLang.value = matched[0].code;
+        if (document.activeElement !== targetLang && firstNonAuto) targetLang.value = firstNonAuto.code;
+      }
+
+      applyTextDirs();
     }
 
-    function applyDirs() {
-      const srcBase = sourceLangEl.value.split("-")[0];
-      const tgtBase = targetLangEl.value.split("-")[0];
-      inputEl.dir = RTL_CODES.has(srcBase) ? "rtl" : "ltr";
-      outputEl.dir = RTL_CODES.has(tgtBase) ? "rtl" : "ltr";
+    function applyTextDirs() {
+      const s = ALL_LANGS.find(l => l.code === sourceLang.value);
+      const t = ALL_LANGS.find(l => l.code === targetLang.value);
+      inputText.dir = s ? s.dir : "auto";
+      outputText.dir = t ? t.dir : "auto";
     }
 
-    fillSelects();
-    langSearchEl.addEventListener("input", () => fillSelects(langSearchEl.value));
-    sourceLangEl.addEventListener("change", applyDirs);
-    targetLangEl.addEventListener("change", applyDirs);
+    function applyLanguage(lang) {
+      if (uiLangSelect.options.length === 0) populateUiLangSelect();
+      currentUiLang = lang || "ku";
+      localStorage.setItem("raman_ui_lang", currentUiLang);
+      const t = getUiStrings(currentUiLang);
+      document.documentElement.lang = currentUiLang;
+      document.documentElement.dir = t.dir;
+      uiLangSelect.value = currentUiLang;
 
-    document.getElementById("swapBtn").addEventListener("click", () => {
-      if (sourceLangEl.value === "auto") return;
-      const tmp = sourceLangEl.value;
-      sourceLangEl.value = targetLangEl.value;
-      targetLangEl.value = tmp;
-      applyDirs();
-    });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
 
-    async function translateChunk(text, pair) {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
+      langSearch.placeholder = t.searchPh;
+      inputText.placeholder = t.inputPh;
+      outputText.placeholder = t.outputPh;
+      document.getElementById("translateBtn").textContent = t.translateBtn;
+      document.getElementById("clearBtn").textContent = t.clearBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("speakBtn").textContent = t.speakBtn;
+      document.getElementById("favBtn").textContent = t.favBtn;
+      document.getElementById("cinemaBtn").textContent = t.cinemaBtn;
+      document.getElementById("clearHistoryBtn").textContent = t.clearHist;
+      document.getElementById("clearFavsBtn").textContent = t.clearFavs;
+      document.getElementById("profileTitle").textContent = t.profileTitle;
+      document.getElementById("lblName").textContent = t.nameLbl;
+      document.getElementById("lblCity").textContent = t.cityLbl;
+      document.getElementById("valCity").textContent = t.cityVal;
+      document.getElementById("lblAge").textContent = t.ageLbl;
+      document.getElementById("valAge").textContent = t.ageVal;
+      document.getElementById("copyHandleBtn").textContent = t.copyHandle;
+      document.getElementById("exitCinemaBtn").textContent = t.exitCinema;
+
+      document.querySelector('label[for="themeSelect"]').textContent = t.themeLbl;
+      themeSelect.options[0].textContent = t.darkOpt;
+      themeSelect.options[1].textContent = t.lightOpt;
+      document.querySelector('label[for="uiLangSelect"]').textContent = t.langLbl;
+      document.querySelector('label[for="cipherMode"]').textContent = t.cipherLbl;
+      document.querySelector('label[for="voiceMood"]').textContent = t.voiceLbl;
+
+      moodBadge.textContent = t[currentMoodKey];
+      statusText.textContent = t.ready;
+      renderLists();
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme === "light" ? "light" : "dark";
+      localStorage.setItem("raman_theme", currentTheme);
+      document.body.setAttribute("data-theme", currentTheme);
+      themeSelect.value = currentTheme;
+    }
+
+    function renderLists() {
+      const t = getUiStrings(currentUiLang);
+      const h = loadList("raman_hist");
+      const f = loadList("raman_favs");
+
+      document.getElementById("historyList").innerHTML = h.length
+        ? h.map((x, i) => `
+            <div class="item">
+              <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
+              <button class="mini-del" data-del-hist="${i}" type="button">${t.del}</button>
+            </div>
+          `).join("")
+        : `<div class="status">${t.emptyHist}</div>`;
+
+      document.getElementById("favoritesList").innerHTML = f.length
+        ? f.map((x, i) => `
+            <div class="item">
+              <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
+              <button class="mini-del" data-del-fav="${i}" type="button">${t.del}</button>
+            </div>
+          `).join("")
+        : `<div class="status">${t.emptyFavs}</div>`;
+    }
+
+    function detectMood(text) {
+      if (/عشق|حەز|دل|یار|شەو|love|heart|night/i.test(text)) {
+        return { key: "moodRomantic", glow: "rgba(236, 72, 153, 0.20)" };
+      }
+      if (/خەم|گریان|تەنیا|sad|cry|alone/i.test(text)) {
+        return { key: "moodSad", glow: "rgba(99, 102, 241, 0.20)" };
+      }
+      return { key: "moodNormal", glow: "rgba(59, 130, 246, 0.14)" };
+    }
+
+    function applyCipher(text, mode) {
+      if (mode === "morse") return text.toLowerCase().split("").map(c => MORSE[c] || (c === " " ? "/" : "")).join(" ").trim();
+      if (mode === "reverse") return [...text].reverse().join("");
+      if (mode === "emoji") return [...text].map((c, i) => c === " " ? " " : EMOJI[(c.charCodeAt(0) + i) % EMOJI.length]).join("");
+      if (mode === "latinFlip") return [...text].map(c => KU_TO_LATIN[c] ?? c).join("");
+      return text;
+    }
+
+    async function translateText(q, sl, tl) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(q)}`;
       const res = await fetch(url);
       const data = await res.json();
-      return data?.responseData?.translatedText || text;
+      return (data[0] || []).map(p => p[0]).join("");
     }
 
-    async function translateAll() {
-      const raw = inputEl.value.trim();
-      if (!raw) return;
+    function setActiveTab(btn) {
+      navButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
 
-      const src = sourceLangEl.value === "auto" ? "en" : sourceLangEl.value;
-      const tgt = targetLangEl.value;
-      const pair = `${src}|${tgt}`;
-      const lines = raw.split(/\r?\n/);
-      const result = [];
+      const idx = Number(btn.dataset.index || 0);
+      navIndicator.style.transform = `translateX(${idx * 100}%)`;
 
-      statusEl.textContent = "خەریکی وەرگێڕانە...";
-
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const isTimingOrIndex =
-          /^\d+$/.test(line.trim()) ||
-          /-->/.test(line) ||
-          line.trim() === "WEBVTT" ||
-          !line.trim();
-
-        if (isTimingOrIndex) {
-          result.push(line);
-        } else {
-          try {
-            result.push(await translateChunk(line.slice(0, 450), pair));
-          } catch {
-            result.push(line);
-          }
-        }
-      }
-
-      outputEl.value = result.join("\n");
-      statusEl.textContent = "وەرگێڕان تەواو بوو.";
+      ["tab-translate", "tab-history", "tab-favorites", "tab-settings", "tab-me"].forEach(id => {
+        document.getElementById(id).style.display = id === btn.dataset.tab ? "block" : "none";
+      });
     }
 
-    mediaInputEl.addEventListener("change", async () => {
-      const file = mediaInputEl.files?.[0];
-      if (!file) return;
+    navButtons.forEach(btn => btn.addEventListener("click", () => setActiveTab(btn)));
 
-      if (file.type.startsWith("video/")) {
-        videoPlayerEl.src = URL.createObjectURL(file);
-        videoPlayerEl.style.display = "block";
-        lastFileExt = ".srt";
-        statusEl.textContent = "ڤیدیۆ بارکرا. بۆ وەرگێڕانی دەقەکەی، فایلی .srt یان .txt هەڵبژێرە.";
-        return;
-      }
+    langSearch.addEventListener("input", (e) => populateLangSelects(e.target.value));
+    sourceLang.addEventListener("change", applyTextDirs);
+    targetLang.addEventListener("change", applyTextDirs);
+    themeSelect.addEventListener("change", (e) => applyTheme(e.target.value));
+    uiLangSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
 
-      videoPlayerEl.style.display = "none";
-      const dot = file.name.lastIndexOf(".");
-      lastFileExt = dot >= 0 ? file.name.slice(dot).toLowerCase() : ".txt";
-      inputEl.value = await file.text();
-      await translateAll();
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      if (sourceLang.value === "auto") return;
+      const tmp = sourceLang.value;
+      sourceLang.value = targetLang.value;
+      targetLang.value = tmp;
+      applyTextDirs();
     });
 
-    document.getElementById("translateBtn").addEventListener("click", translateAll);
+    document.getElementById("translateBtn").addEventListener("click", async () => {
+      const q = inputText.value.trim();
+      if (!q) return;
+      const t = getUiStrings(currentUiLang);
+      const mood = detectMood(q);
+      currentMoodKey = mood.key;
+      moodBadge.textContent = t[currentMoodKey];
+      document.documentElement.style.setProperty("--mood-glow", mood.glow);
+      statusText.textContent = t.translating;
 
-    function pickVoice(lang) {
-      const voices = window.speechSynthesis?.getVoices?.() || [];
-      const base = lang.toLowerCase().split("-")[0];
-      return (
-        voices.find(v => v.lang.toLowerCase().startsWith(lang.toLowerCase())) ||
-        voices.find(v => v.lang.toLowerCase().startsWith(base)) ||
-        (base === "ku" ? voices.find(v => v.lang.toLowerCase().startsWith("ar")) : null) ||
-        null
-      );
-    }
+      try {
+        const mode = cipherMode.value;
+        const out = mode === "none" ? await translateText(q, sourceLang.value, targetLang.value) : applyCipher(q, mode);
+        outputText.value = out;
+        const hist = loadList("raman_hist");
+        hist.unshift({ src: q, tgt: out, pair: `${sourceLang.value} → ${targetLang.value}` });
+        saveList("raman_hist", hist);
+        renderLists();
+        statusText.textContent = t.done;
+      } catch {
+        statusText.textContent = t.error;
+      }
+    });
 
     document.getElementById("speakBtn").addEventListener("click", () => {
-      const text = outputEl.value.trim();
-      if (!text || !("speechSynthesis" in window)) {
-        statusEl.textContent = "دەق یان پشتگیریی دەنگ لەم ئامێرەدا نییە.";
-        return;
-      }
+      if (!outputText.value || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickVoice(targetLangEl.value);
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang;
-        statusEl.textContent = `دەخوێنرێتەوە (${voice.lang})...`;
-      } else {
-        utter.lang = targetLangEl.value;
-        statusEl.textContent = "دەخوێنرێتەوە (دەنگێ تایبەت بۆ ئەم زمانە ل مۆبایلێ نینە)...";
-      }
+      const utter = new SpeechSynthesisUtterance(outputText.value);
+      utter.lang = targetLang.value;
+      if (voiceMood.value === "romantic") { utter.rate = 0.82; utter.pitch = 0.92; }
+      else if (voiceMood.value === "fast") { utter.rate = 1.25; utter.pitch = 1.1; }
       window.speechSynthesis.speak(utter);
     });
 
-    document.getElementById("stopBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        statusEl.textContent = "خوێندنەوە ڕاگیرا.";
-      }
+    document.getElementById("favBtn").addEventListener("click", () => {
+      if (!inputText.value.trim() || !outputText.value.trim()) return;
+      const t = getUiStrings(currentUiLang);
+      const favs = loadList("raman_favs");
+      favs.unshift({ src: inputText.value.trim(), tgt: outputText.value.trim(), pair: `${sourceLang.value} → ${targetLang.value}` });
+      saveList("raman_favs", favs);
+      renderLists();
+      statusText.textContent = t.savedFav;
     });
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      if (!outputEl.value.trim()) return;
-      const ext = [".srt", ".vtt", ".txt", ".md"].includes(lastFileExt) ? lastFileExt : ".txt";
-      const blob = new Blob([outputEl.value], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `raman-translate${ext}`;
-      a.click();
-    });
+    document.getElementById("clearBtn").addEventListener("click", () => { inputText.value = ""; outputText.value = ""; });
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      if (!outputEl.value.trim()) return;
-      await navigator.clipboard.writeText(outputEl.value);
-      statusEl.textContent = "وەرگێڕان کۆپی کرا.";
+      if (!outputText.value) return;
+      await navigator.clipboard.writeText(outputText.value);
+      statusText.textContent = getUiStrings(currentUiLang).copied;
     });
 
-    document.getElementById("copySiteLinkBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(SITE_URL);
-      statusEl.textContent = "لینکی Raman Translate کۆپی کرا.";
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("raman_hist"); renderLists(); });
+    document.getElementById("clearFavsBtn").addEventListener("click", () => { localStorage.removeItem("raman_favs"); renderLists(); });
+
+    document.getElementById("historyList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-hist]");
+      if (!btn) return;
+      const h = loadList("raman_hist");
+      h.splice(Number(btn.dataset.delHist), 1);
+      saveList("raman_hist", h);
+      renderLists();
     });
 
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      inputEl.value = "";
-      outputEl.value = "";
-      mediaInputEl.value = "";
-      videoPlayerEl.removeAttribute("src");
-      videoPlayerEl.style.display = "none";
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      statusEl.textContent = "پاک کرایەوە.";
+    document.getElementById("favoritesList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-fav]");
+      if (!btn) return;
+      const f = loadList("raman_favs");
+      f.splice(Number(btn.dataset.delFav), 1);
+      saveList("raman_favs", f);
+      renderLists();
     });
+
+    document.getElementById("copyHandleBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText("@ram4aan");
+      document.getElementById("meStatus").textContent = getUiStrings(currentUiLang).handleCopied;
+    });
+
+    document.getElementById("cinemaBtn").addEventListener("click", () => {
+      if (!outputText.value) return;
+      document.getElementById("cinemaText").textContent = outputText.value;
+      document.getElementById("cinemaBackdrop").classList.add("active");
+    });
+
+    document.getElementById("exitCinemaBtn").addEventListener("click", () => document.getElementById("cinemaBackdrop").classList.remove("active"));
+
+    populateUiLangSelect();
+    populateLangSelects();
+    applyTheme(currentTheme);
+    applyLanguage(currentUiLang);
+    setActiveTab(navButtons[0]);
   </script>
 </body>
 </html>
