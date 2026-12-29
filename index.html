@@ -563,9 +563,7 @@
 
     function populateUiLangSelect() {
       const uiLangs = ALL_LANGS.filter(l => l.code !== "auto");
-      uiLangSelect.innerHTML = uiLangs
-        .map(l => `<option value="${l.code}">${l.name}</option>`)
-        .join("");
+      uiLangSelect.innerHTML = uiLangs.map(l => `<option value="${l.code}">${l.name}</option>`).join("");
       if (!uiLangs.some(l => l.code === currentUiLang)) currentUiLang = "ku";
       uiLangSelect.value = currentUiLang;
     }
@@ -583,12 +581,8 @@
       const prevSrc = sourceLang.value || "ku";
       const prevTgt = targetLang.value || "en";
 
-      sourceLang.innerHTML = srcList
-        .map(l => `<option value="${l.code}">${l.name}</option>`)
-        .join("");
-      targetLang.innerHTML = tgtList
-        .map(l => `<option value="${l.code}">${l.name}</option>`)
-        .join("");
+      sourceLang.innerHTML = srcList.map(l => `<option value="${l.code}">${l.name}</option>`).join("");
+      targetLang.innerHTML = tgtList.map(l => `<option value="${l.code}">${l.name}</option>`).join("");
 
       sourceLang.value = srcList.some(l => l.code === prevSrc) ? prevSrc : srcList[0].code;
       targetLang.value = tgtList.some(l => l.code === prevTgt) ? prevTgt : tgtList[0].code;
@@ -705,10 +699,46 @@
     }
 
     async function translateText(q, sl, tl) {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(q)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      return (data[0] || []).map(p => p[0]).join("");
+      const norm = (code) => (code === "zh-CN" ? "zh" : code);
+      const s = norm(sl);
+      const t = norm(tl);
+
+      // 1) MyMemory API (بێی کلیل، دگەل پشکنینا ئەنجامێ ڕاستەقینە)
+      try {
+        const pair = `${s === "auto" ? "en" : s}|${t}`;
+        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(pair)}`;
+        const mmRes = await fetch(mmUrl);
+        if (mmRes.ok) {
+          const mmData = await mmRes.json();
+          const text = (mmData?.responseData?.translatedText || "").trim();
+          if (text && !/MYMEMORY WARNING/i.test(text)) {
+            return { text, provider: "MyMemory" };
+          }
+        }
+      } catch (_) {}
+
+      // 2) Google gtx endpoint
+      try {
+        const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(s)}&tl=${encodeURIComponent(t)}&dt=t&q=${encodeURIComponent(q)}`;
+        const gRes = await fetch(gUrl);
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const out = (Array.isArray(gData?.[0]) ? gData[0] : [])
+            .map(part => (Array.isArray(part) ? part[0] : ""))
+            .join("")
+            .trim();
+          if (out) return { text: out, provider: "Google GTX" };
+        }
+      } catch (_) {}
+
+      // 3) Lingva Translate mirror fallback
+      const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(s)}/${encodeURIComponent(t)}/${encodeURIComponent(q)}`;
+      const lRes = await fetch(lUrl);
+      if (!lRes.ok) throw new Error("All providers failed");
+      const lData = await lRes.json();
+      const lText = (lData?.translation || "").trim();
+      if (!lText) throw new Error("Empty translation");
+      return { text: lText, provider: "Lingva" };
     }
 
     function setActiveTab(btn) {
@@ -751,13 +781,21 @@
 
       try {
         const mode = cipherMode.value;
-        const out = mode === "none" ? await translateText(q, sourceLang.value, targetLang.value) : applyCipher(q, mode);
+        let out = "";
+        let provider = "Cipher";
+        if (mode === "none") {
+          const res = await translateText(q, sourceLang.value, targetLang.value);
+          out = res.text;
+          provider = res.provider;
+        } else {
+          out = applyCipher(q, mode);
+        }
         outputText.value = out;
         const hist = loadList("raman_hist");
-        hist.unshift({ src: q, tgt: out, pair: `${sourceLang.value} → ${targetLang.value}` });
+        hist.unshift({ src: q, tgt: out, pair: `${sourceLang.value} → ${targetLang.value} (${provider})` });
         saveList("raman_hist", hist);
         renderLists();
-        statusText.textContent = t.done;
+        statusText.textContent = `${t.done} (${provider})`;
       } catch {
         statusText.textContent = t.error;
       }
