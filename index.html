@@ -11,31 +11,31 @@
     :root {
       --bg: #05060a;
       --surface: rgba(16, 23, 38, 0.78);
-      --surface-2: rgba(24, 34, 56, 0.86);
+      --surface-2: rgba(24, 34, 56, 0.88);
       --text: #f3f6fc;
       --muted: #93a3bc;
       --border: rgba(148, 163, 184, 0.16);
       --accent: #38bdf8;
       --accent-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-      --glow: rgba(56, 189, 248, 0.18);
+      --glow: rgba(56, 189, 248, 0.20);
       --nav-bg: rgba(7, 9, 15, 0.94);
       --nav-border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.40);
     }
 
     body[data-theme="light"] {
       --bg: #eef3f9;
-      --surface: rgba(255, 255, 255, 0.86);
-      --surface-2: rgba(241, 245, 249, 0.95);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-2: rgba(241, 245, 249, 0.96);
       --text: #0b1324;
       --muted: #56657d;
       --border: rgba(15, 23, 42, 0.10);
       --accent: #0284c7;
       --accent-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-      --glow: rgba(37, 99, 235, 0.10);
+      --glow: rgba(37, 99, 235, 0.12);
       --nav-bg: rgba(7, 9, 15, 0.96);
       --nav-border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -43,10 +43,13 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(900px 420px at 50% -8%, var(--glow), transparent 65%), var(--bg);
+      background:
+        radial-gradient(950px 440px at 50% -10%, var(--glow), transparent 65%),
+        radial-gradient(520px 320px at 88% 18%, rgba(37, 99, 235, 0.10), transparent 70%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(98px + env(safe-area-inset-bottom));
       transition: background 0.35s ease, color 0.25s ease;
     }
 
@@ -59,7 +62,7 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.20), transparent 58%), #05060a;
+      background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22), transparent 58%), #05060a;
       color: #f3f6fc;
       opacity: 1;
       visibility: visible;
@@ -109,8 +112,8 @@
       z-index: 50;
       padding: 14px 18px;
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -119,7 +122,7 @@
     }
 
     .brand-wrap { display: flex; align-items: center; gap: 11px; }
-    .brand-logo { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; }
+    .brand-logo { width: 35px; height: 35px; border-radius: 12px; flex-shrink: 0; }
     .brand { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.2px; }
 
     .pill {
@@ -132,15 +135,15 @@
       white-space: nowrap;
     }
 
-    main { width: 100%; max-width: 900px; margin: 18px auto; padding: 0 14px; }
+    main { width: 100%; max-width: 920px; margin: 18px auto; padding: 0 14px; }
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 24px;
+      padding: 20px;
       box-shadow: var(--shadow);
       animation: cardIn 0.28s ease;
     }
@@ -168,7 +171,7 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 12px 14px;
       font-size: 0.95rem;
       outline: none;
@@ -177,10 +180,10 @@
 
     select:focus, input[type="search"]:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
-    textarea { min-height: 150px; resize: vertical; line-height: 1.72; }
+    textarea { min-height: 156px; resize: vertical; line-height: 1.75; }
 
     .meta-line {
       display: flex;
@@ -195,13 +198,13 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 11px 16px;
       cursor: pointer;
       font-size: 1.05rem;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .swap:hover { border-color: var(--accent); transform: scale(1.03); }
+    .swap:hover { border-color: var(--accent); transform: scale(1.04); }
 
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
 
@@ -209,12 +212,12 @@
       background: var(--accent-grad);
       color: #fff;
       border: none;
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px 16px;
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
     button.btn:disabled { opacity: 0.6; cursor: wait; }
@@ -231,15 +234,17 @@
     .item {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 15px;
+      border-radius: 18px;
+      padding: 14px 16px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
       cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
     }
+    .item:hover { border-color: var(--accent); transform: translateY(-1px); }
     .item small { color: var(--muted); display: block; margin-top: 5px; }
 
     .mini-del {
@@ -262,33 +267,59 @@
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 18px;
+      padding: 13px;
       text-align: center;
     }
-    .stat-box strong { display: block; font-size: 1.25rem; }
+    .stat-box strong { display: block; font-size: 1.28rem; color: var(--accent); }
     .stat-box span { color: var(--muted); font-size: 0.78rem; }
 
-    .profile-hero {
+    .profile-banner {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       gap: 16px;
       margin-bottom: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.08));
+      border: 1px solid var(--border);
     }
-    .profile-logo { width: 72px; height: 72px; border-radius: 20px; flex-shrink: 0; }
+    .profile-logo { width: 74px; height: 74px; border-radius: 22px; flex-shrink: 0; }
+    .profile-sub { color: var(--muted); font-size: 0.88rem; }
 
     .profile-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 4px;
+      padding: 14px 6px;
       border-bottom: 1px solid var(--border);
       gap: 12px;
     }
     .profile-row:last-child { border-bottom: none; }
     .profile-row span { color: var(--muted); }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    body[data-theme="light"] .wa-btn {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(22, 163, 74, 0.32);
+      color: #15803d;
+    }
+    .wa-btn:hover { transform: scale(1.03); }
 
     .setting-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 0.88rem; }
     .setting-group { margin-bottom: 16px; }
@@ -534,7 +565,7 @@
     </section>
 
     <section id="tab-me" class="card" style="display: none;">
-      <div class="profile-hero">
+      <div class="profile-banner">
         <svg class="profile-logo" viewBox="0 0 512 512" aria-label="Raman Translation Logo">
           <defs>
             <radialGradient id="profGlow" cx="50%" cy="22%" r="65%">
@@ -550,14 +581,18 @@
           </g>
         </svg>
         <div>
-          <h3 id="profileTitle" style="margin:0 0 4px;">دەربارەی من</h3>
-          <div style="color:var(--muted); font-size:0.86rem;">Raman Translation</div>
+          <h3 id="profileTitle" style="margin:0 0 4px;">دەربارەی من • About Me</h3>
+          <div class="profile-sub">Raman Translation • Zakho</div>
         </div>
       </div>
 
-      <div class="profile-row"><span id="lblName">ناڤ</span><strong>Raman Abdulkeerim</strong></div>
-      <div class="profile-row"><span id="lblResident">ئاکنجیێ زاخۆ</span><strong>✓</strong></div>
-      <div class="profile-row"><span id="lblAge">تەمەن</span><strong id="valAge">١٧ ساڵ</strong></div>
+      <div class="profile-row"><span id="lblName">ناڤ / Name</span><strong>Raman Abdulkeerim</strong></div>
+      <div class="profile-row"><span id="lblResident">ئاکنجیێ زاخۆ / Zakho</span><strong>✓</strong></div>
+      <div class="profile-row"><span id="lblAge">تەمەن / Age</span><strong id="valAge">١٧ ساڵ</strong></div>
+      <div class="profile-row">
+        <span>WhatsApp</span>
+        <a class="wa-btn" href="https://wa.me/9647508520523" target="_blank" rel="noopener noreferrer">07508520523</a>
+      </div>
     </section>
   </main>
 
@@ -660,8 +695,8 @@
         copied: "کۆپی کرا.", captionCopied: "Caption کۆپی کرا.", savedFav: "ل دڵخوازان هاتە هەلگرتن.", clearHist: "پاککرنا مێژوویێ", clearFavs: "پاککرنا دڵخوازان",
         emptyHist: "هیچ مێژوویەک نینە.", emptyFavs: "هیچ دڵخوازەک نینە.", del: "سڕینەوە",
         themeLbl: "ڕەنگی ئەپ (Theme)", darkOpt: "تۆخ (Dark)", lightOpt: "سپی (Light)", langLbl: "زمانی ئەپ (Language)",
-        cipherLbl: "شێوازی کۆد", voiceLbl: "ستایلی دەنگ", profileTitle: "دەربارەی من", nameLbl: "ناڤ", residentLbl: "ئاکنجیێ زاخۆ",
-        ageLbl: "تەمەن", ageVal: "١٧ ساڵ", exitCinema: "دەرکەفتن",
+        cipherLbl: "شێوازی کۆد", voiceLbl: "ستایلی دەنگ", profileTitle: "دەربارەی من • About Me", nameLbl: "ناڤ / Name", residentLbl: "ئاکنجیێ زاخۆ / Zakho",
+        ageLbl: "تەمەن / Age", ageVal: "١٧ ساڵ", exitCinema: "دەرکەفتن",
         moodNormal: "هەست: ئاسایی", moodRomantic: "هەست: ڕۆمانتیک", moodSad: "هەست: خەمگین"
       },
       en: {
@@ -672,7 +707,7 @@
         copied: "Copied.", captionCopied: "Caption copied.", savedFav: "Saved to favorites.", clearHist: "Clear History", clearFavs: "Clear Favorites",
         emptyHist: "No history yet.", emptyFavs: "No favorites yet.", del: "Delete",
         themeLbl: "App Theme", darkOpt: "Dark", lightOpt: "Light", langLbl: "App Language",
-        cipherLbl: "Cipher Mode", voiceLbl: "Voice Style", profileTitle: "About Me", nameLbl: "Name", residentLbl: "Resident of Zakho",
+        cipherLbl: "Cipher Mode", voiceLbl: "Voice Style", profileTitle: "About Me", nameLbl: "Name", residentLbl: "Zakho, Iraq",
         ageLbl: "Age", ageVal: "17 years", exitCinema: "Exit",
         moodNormal: "Mood: Neutral", moodRomantic: "Mood: Romantic", moodSad: "Mood: Melancholic"
       }
@@ -704,12 +739,14 @@
     const navIndicator = document.getElementById("navIndicator");
 
     const loadList = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
-    const saveList = (k, v) => localStorage.setItem(k, JSON.stringify(v.slice(0, 80)));
+    const saveList = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v.slice(0, 80))); } catch (_) {}
+    };
 
     let currentMoodKey = "moodNormal";
     let currentUiLang = localStorage.getItem("raman_ui_lang") || "ku";
     let currentTheme = localStorage.getItem("raman_theme") || "dark";
-    let totalTranslations = Number(localStorage.getItem("raman_total_tr") || "0");
+    let totalTranslations = Number(localStorage.getItem("raman_total_tr") || "0") || 0;
 
     function updateCounts() {
       const count = (txt) => {
@@ -835,6 +872,14 @@
       themeSelect.value = currentTheme;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderLists() {
       const t = getUiStrings(currentUiLang);
       const hq = (historySearch.value || "").trim().toLowerCase();
@@ -842,29 +887,29 @@
 
       const h = loadList("raman_hist")
         .map((x, i) => ({ ...x, i }))
-        .filter(x => !hq || x.src.toLowerCase().includes(hq) || x.tgt.toLowerCase().includes(hq));
+        .filter(x => !hq || (x.src || "").toLowerCase().includes(hq) || (x.tgt || "").toLowerCase().includes(hq));
 
       const f = loadList("raman_favs")
         .map((x, i) => ({ ...x, i }))
-        .filter(x => !fq || x.src.toLowerCase().includes(fq) || x.tgt.toLowerCase().includes(fq));
+        .filter(x => !fq || (x.src || "").toLowerCase().includes(fq) || (x.tgt || "").toLowerCase().includes(fq));
 
       document.getElementById("historyList").innerHTML = h.length
         ? h.map(x => `
             <div class="item" data-load-src="${encodeURIComponent(x.src)}" data-load-tgt="${encodeURIComponent(x.tgt)}">
-              <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
-              <button class="mini-del" data-del-hist="${x.i}" type="button">${t.del}</button>
+              <div><strong>${escapeHtml(x.src)}</strong><div>${escapeHtml(x.tgt)}</div><small>${escapeHtml(x.pair)}</small></div>
+              <button class="mini-del" data-del-hist="${x.i}" type="button">${escapeHtml(t.del)}</button>
             </div>
           `).join("")
-        : `<div class="status">${t.emptyHist}</div>`;
+        : `<div class="status">${escapeHtml(t.emptyHist)}</div>`;
 
       document.getElementById("favoritesList").innerHTML = f.length
         ? f.map(x => `
             <div class="item" data-load-src="${encodeURIComponent(x.src)}" data-load-tgt="${encodeURIComponent(x.tgt)}">
-              <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
-              <button class="mini-del" data-del-fav="${x.i}" type="button">${t.del}</button>
+              <div><strong>${escapeHtml(x.src)}</strong><div>${escapeHtml(x.tgt)}</div><small>${escapeHtml(x.pair)}</small></div>
+              <button class="mini-del" data-del-fav="${x.i}" type="button">${escapeHtml(t.del)}</button>
             </div>
           `).join("")
-        : `<div class="status">${t.emptyFavs}</div>`;
+        : `<div class="status">${escapeHtml(t.emptyFavs)}</div>`;
     }
 
     function detectMood(text) {
@@ -874,7 +919,7 @@
       if (/خەم|گریان|تەنیا|sad|cry|alone/i.test(text)) {
         return { key: "moodSad", glow: "rgba(99, 102, 241, 0.22)" };
       }
-      return { key: "moodNormal", glow: "rgba(56, 189, 248, 0.18)" };
+      return { key: "moodNormal", glow: "rgba(56, 189, 248, 0.20)" };
     }
 
     function applyCipher(text, mode) {
@@ -916,7 +961,7 @@
       return mapped;
     }
 
-    async function fetchWithTimeout(url, ms = 5000) {
+    async function fetchWithTimeout(url, ms = 5500) {
       const ctrl = new AbortController();
       const id = setTimeout(() => ctrl.abort(), ms);
       try {
@@ -930,10 +975,10 @@
       const pair = `${s === "auto" ? "en" : s}|${t}`;
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(pair)}`;
       const res = await fetchWithTimeout(url);
-      if (!res.ok) throw new Error("mm");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = (data?.responseData?.translatedText || "").trim();
-      if (!text || /MYMEMORY WARNING/i.test(text)) throw new Error("mm-empty");
+      if (!text || /MYMEMORY WARNING/i.test(text)) throw new Error("Empty/Limit");
       const detected = data?.responseData?.detectedLanguage || data?.matches?.[0]?.source || null;
       return { text, detected };
     }
@@ -941,13 +986,13 @@
     async function tryGoogleGtx(q, s, t) {
       const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(s)}&tl=${encodeURIComponent(t)}&dt=t&q=${encodeURIComponent(q)}`;
       const res = await fetchWithTimeout(url);
-      if (!res.ok) throw new Error("gtx");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = (Array.isArray(data?.[0]) ? data[0] : [])
         .map(part => (Array.isArray(part) ? part[0] : ""))
         .join("")
         .trim();
-      if (!text) throw new Error("gtx-empty");
+      if (!text) throw new Error("Empty");
       const detected = typeof data?.[2] === "string" ? data[2] : null;
       return { text, detected };
     }
@@ -955,10 +1000,10 @@
     async function tryLingva(q, s, t) {
       const url = `https://lingva.ml/api/v1/${encodeURIComponent(s)}/${encodeURIComponent(t)}/${encodeURIComponent(q)}`;
       const res = await fetchWithTimeout(url);
-      if (!res.ok) throw new Error("lingva");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const text = (data?.translation || "").trim();
-      if (!text) throw new Error("lingva-empty");
+      if (!text) throw new Error("Empty");
       return { text, detected: null };
     }
 
@@ -988,14 +1033,17 @@
         { name: "Lingva", fn: () => tryLingva(q, s, t) }
       ];
 
+      let lastErr = null;
       for (const p of providers) {
         try {
           const res = await p.fn();
           const synced = s === "auto" ? syncDetectedSourceLang(res.detected) : null;
           return { text: res.text, provider: p.name, detected: synced };
-        } catch (_) {}
+        } catch (err) {
+          lastErr = err;
+        }
       }
-      throw new Error("All providers failed");
+      throw lastErr || new Error("All providers failed");
     }
 
     function setActiveTab(btn) {
@@ -1078,8 +1126,8 @@
 
         const detLabel = detected ? ` • ${detected}` : "";
         statusText.textContent = `${t.done} (${provider}${detLabel})`;
-      } catch {
-        statusText.textContent = t.error;
+      } catch (err) {
+        statusText.textContent = `${t.error} (${err?.message || "Network/CORS"})`;
       } finally {
         translateBtn.disabled = false;
       }
@@ -1096,7 +1144,7 @@
       const results = await Promise.all(
         checks.map(async ([name, fn]) => {
           try { await fn(); return `${name}: OK`; }
-          catch { return `${name}: Fail`; }
+          catch (err) { return `${name}: ${err?.message || "Fail"}`; }
         })
       );
       outEl.textContent = results.join(" • ");
