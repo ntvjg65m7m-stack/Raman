@@ -2,96 +2,161 @@
 <html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Raman Translation</title>
-  <meta name="theme-color" content="#050505" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='22%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%232563eb' stop-opacity='.4'/%3E%3Cstop offset='60%25' stop-color='%230b0f17'/%3E%3Cstop offset='100%25' stop-color='%2305070c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='244' r='124' fill='%23121826' stroke='%2360a5fa' stroke-width='8'/%3E%3Cg stroke='%23fff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M188 218h70M223 192v26c0 36-20 62-46 78'/%3E%3Cpath d='M286 296l38-96 38 96M299 266h52'/%3E%3C/g%3E%3Ctext x='256' y='438' text-anchor='middle' fill='%23eef2f7' font-family='system-ui,sans-serif' font-size='38' font-weight='800'%3ERAMAN%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230b0f17'/%3E%3Ccircle cx='256' cy='244' r='124' fill='%23121826' stroke='%2360a5fa' stroke-width='8'/%3E%3Ctext x='256' y='278' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='96' font-weight='800'%3ER%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='22%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='.45'/%3E%3Cstop offset='60%25' stop-color='%230b101b'/%3E%3Cstop offset='100%25' stop-color='%2305070c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='248' r='132' fill='%23101827' stroke='%2338bdf8' stroke-width='12'/%3E%3Cg stroke='%23fff' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M184 220h74M221 192v28c0 38-21 66-50 84'/%3E%3Cpath d='M286 306l42-108 42 108M300 273h56'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: #121826;
-      --panel-2: #182133;
-      --text: #eef2f7;
-      --muted: #9aa6b8;
-      --border: #263247;
-      --accent: #3b82f6;
-      --nav-bg: #050505;
-      --nav-border: #191919;
-      --nav-icon: #ffffff;
-      --mood-glow: rgba(59, 130, 246, 0.14);
+      --bg: #05060a;
+      --surface: rgba(16, 23, 38, 0.78);
+      --surface-2: rgba(24, 34, 56, 0.86);
+      --text: #f3f6fc;
+      --muted: #93a3bc;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      --glow: rgba(56, 189, 248, 0.18);
+      --nav-bg: rgba(7, 9, 15, 0.94);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     body[data-theme="light"] {
-      --bg: #f3f5f9;
-      --panel: #ffffff;
-      --panel-2: #eef2f7;
-      --text: #0f172a;
-      --muted: #526075;
-      --border: #d8e0ec;
-      --accent: #2563eb;
-      --nav-bg: #07090d;
-      --nav-border: #1b212c;
-      --nav-icon: #ffffff;
-      --mood-glow: rgba(37, 99, 235, 0.08);
+      --bg: #eef3f9;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-2: rgba(241, 245, 249, 0.95);
+      --text: #0b1324;
+      --muted: #56657d;
+      --border: rgba(15, 23, 42, 0.10);
+      --accent: #0284c7;
+      --accent-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      --glow: rgba(37, 99, 235, 0.10);
+      --nav-bg: rgba(7, 9, 15, 0.96);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, var(--mood-glow), transparent 55%), var(--bg);
+      background: radial-gradient(900px 420px at 50% -8%, var(--glow), transparent 65%), var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.20), transparent 58%), #05060a;
+      color: #f3f6fc;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 118px;
+      height: 118px;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      animation: logoEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .splash-name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      animation: nameEnter 0.85s ease 0.14s both;
+    }
+
+    @keyframes logoEnter {
+      0% { opacity: 0; transform: scale(0.74) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes nameEnter {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash { transition: opacity 0.2s ease, visibility 0.2s ease; }
+      .splash-logo, .splash-name { animation: none; }
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
+      padding: 14px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      background: color-mix(in srgb, var(--panel) 92%, transparent);
-      backdrop-filter: blur(10px);
-      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
-    .brand { font-weight: 800; font-size: 1.06rem; letter-spacing: 0.2px; }
+    .brand-wrap { display: flex; align-items: center; gap: 11px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; }
+    .brand { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.2px; }
 
     .pill {
-      font-size: 0.78rem;
-      padding: 5px 11px;
+      font-size: 0.76rem;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--panel-2);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
       white-space: nowrap;
     }
 
-    main { width: 100%; max-width: 920px; margin: 16px auto; padding: 0 14px; }
+    main { width: 100%; max-width: 900px; margin: 18px auto; padding: 0 14px; }
 
     .card {
-      background: var(--panel);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.28s ease;
     }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-box { margin-bottom: 12px; }
 
     .row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      align-items: center;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -99,66 +164,79 @@
 
     select, input[type="search"], textarea {
       width: 100%;
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.94rem;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    select:focus, input[type="search"]:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 138px; resize: vertical; line-height: 1.65; }
+    select:focus, input[type="search"]:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    textarea { min-height: 150px; resize: vertical; line-height: 1.72; }
 
     .swap {
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 15px;
+      padding: 11px 16px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .swap:hover { border-color: var(--accent); transform: scale(1.03); }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+
     button.btn {
-      background: var(--accent);
+      background: var(--accent-grad);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
+      border-radius: 13px;
+      padding: 10px 16px;
       cursor: pointer;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      transition: transform 0.16s ease, opacity 0.16s ease;
     }
+    button.btn:disabled { opacity: 0.6; cursor: wait; }
+    button.btn:active { transform: scale(0.97); }
+
     button.btn.secondary {
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      font-weight: 500;
+      font-weight: 600;
+      box-shadow: none;
     }
 
     .item {
-      background: var(--panel-2);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
-    .item small { color: var(--muted); display: block; margin-top: 4px; }
+    .item small { color: var(--muted); display: block; margin-top: 5px; }
 
     .mini-del {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: 10px;
+      padding: 5px 10px;
       cursor: pointer;
       font-size: 0.78rem;
     }
@@ -166,79 +244,83 @@
     .profile-hero {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
-    .profile-logo { width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0; }
+    .profile-logo { width: 72px; height: 72px; border-radius: 20px; flex-shrink: 0; }
 
     .profile-row {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
+      align-items: center;
+      padding: 14px 4px;
       border-bottom: 1px solid var(--border);
       gap: 12px;
     }
     .profile-row:last-child { border-bottom: none; }
     .profile-row span { color: var(--muted); }
-    .profile-row a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--border); }
 
-    .setting-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.88rem; }
-    .setting-group { margin-bottom: 14px; }
-    .status { font-size: 0.84rem; color: var(--muted); margin-top: 9px; }
+    .setting-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 0.88rem; }
+    .setting-group { margin-bottom: 16px; }
+    .status { font-size: 0.84rem; color: var(--muted); margin-top: 10px; }
 
     .cinema-backdrop {
       position: fixed;
       inset: 0;
-      background: #05070c;
+      background: rgba(4, 6, 11, 0.96);
+      backdrop-filter: blur(18px);
       color: #ffffff;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 26px;
       text-align: center;
       z-index: 1200;
     }
     .cinema-backdrop.active { display: flex; }
-    .cinema-text { font-size: clamp(1.6rem, 4.5vw, 3rem); font-weight: 800; max-width: 860px; }
+    .cinema-text { font-size: clamp(1.65rem, 4.6vw, 3.1rem); font-weight: 800; max-width: 860px; line-height: 1.45; }
 
     .bottom-nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 70px;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      height: 68px;
       background: var(--nav-bg);
-      border-top: 1px solid var(--nav-border);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--nav-border);
+      border-radius: 24px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       z-index: 900;
       overflow: hidden;
       direction: ltr;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
 
     .nav-indicator {
       position: absolute;
-      top: -1px;
+      top: 0;
       left: 0;
       width: 20%;
-      height: 18px;
+      height: 16px;
       display: flex;
       justify-content: center;
       pointer-events: none;
       transform: translateX(0%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .nav-indicator::after {
       content: "";
-      width: 68px;
-      height: 18px;
+      width: 58px;
+      height: 14px;
       background: #ffffff;
-      border-bottom-left-radius: 36px;
-      border-bottom-right-radius: 36px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
     }
 
     .nav-btn {
@@ -246,45 +328,63 @@
       z-index: 2;
       background: transparent;
       border: none;
-      color: var(--nav-icon);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      opacity: 0.65;
+      opacity: 0.6;
       transition: opacity 0.2s ease, transform 0.2s ease;
       padding: 6px 2px;
     }
     .nav-btn.active { opacity: 1; transform: translateY(2px); }
     .nav-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .nav-label { font-size: 0.66rem; line-height: 1; white-space: nowrap; }
+    .nav-label { font-size: 0.65rem; line-height: 1; white-space: nowrap; }
   </style>
 </head>
 <body data-theme="dark">
+  <div id="splashScreen" class="splash" aria-hidden="true">
+    <svg class="splash-logo" viewBox="0 0 512 512">
+      <defs>
+        <radialGradient id="splGlow" cx="50%" cy="22%" r="65%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#0b101b" stop-opacity="1" />
+        </radialGradient>
+      </defs>
+      <rect width="512" height="512" rx="124" fill="url(#splGlow)" />
+      <circle cx="256" cy="248" r="132" fill="#101827" stroke="#38bdf8" stroke-width="12" />
+      <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M184 220h74M221 192v28c0 38-21 66-50 84" />
+        <path d="M286 306l42-108 42 108M300 273h56" />
+      </g>
+    </svg>
+    <div class="splash-name">Raman Translation</div>
+  </div>
+
   <header>
     <div class="brand-wrap">
       <svg class="brand-logo" viewBox="0 0 512 512" aria-hidden="true">
         <defs>
           <radialGradient id="hdrGlow" cx="50%" cy="22%" r="65%">
-            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#0b0f17" stop-opacity="1" />
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#0b101b" stop-opacity="1" />
           </radialGradient>
         </defs>
         <rect width="512" height="512" rx="124" fill="url(#hdrGlow)" />
-        <circle cx="256" cy="256" r="142" fill="#121826" stroke="#60a5fa" stroke-width="14" />
-        <g stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M180 228h78M219 198v30c0 42-22 72-52 90" />
-          <path d="M286 318l44-112 44 112M301 284h58" />
+        <circle cx="256" cy="248" r="132" fill="#101827" stroke="#38bdf8" stroke-width="12" />
+        <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M184 220h74M221 192v28c0 38-21 66-50 84" />
+          <path d="M286 306l42-108 42 108M300 273h56" />
         </g>
       </svg>
       <div class="brand">Raman Translation</div>
@@ -294,7 +394,7 @@
 
   <main>
     <section id="tab-translate" class="card">
-      <div style="margin-bottom: 10px;">
+      <div class="search-box">
         <input id="langSearch" type="search" placeholder="گەڕان بۆ هەر زمانەکێ..." />
       </div>
 
@@ -316,6 +416,7 @@
           <textarea id="outputText" readonly placeholder="وەرگێڕان لێرە دەردەکەوێت..."></textarea>
           <div class="actions">
             <button id="copyBtn" class="btn secondary" type="button">کۆپی</button>
+            <button id="captionBtn" class="btn secondary" type="button">Caption</button>
             <button id="speakBtn" class="btn secondary" type="button">خوێندنەوە</button>
             <button id="favBtn" class="btn secondary" type="button">دڵخواز ♥</button>
             <button id="cinemaBtn" class="btn secondary" type="button">سینەمایی</button>
@@ -326,14 +427,14 @@
     </section>
 
     <section id="tab-history" class="card" style="display: none;">
-      <div class="actions" style="margin-top:0; margin-bottom:12px;">
+      <div class="actions" style="margin-top:0; margin-bottom:14px;">
         <button id="clearHistoryBtn" class="btn secondary" type="button">پاککرنا مێژوویێ</button>
       </div>
       <div id="historyList"></div>
     </section>
 
     <section id="tab-favorites" class="card" style="display: none;">
-      <div class="actions" style="margin-top:0; margin-bottom:12px;">
+      <div class="actions" style="margin-top:0; margin-bottom:14px;">
         <button id="clearFavsBtn" class="btn secondary" type="button">پاککرنا دڵخوازان</button>
       </div>
       <div id="favoritesList"></div>
@@ -372,6 +473,11 @@
           <option value="fast">Fast (1.25x)</option>
         </select>
       </div>
+
+      <div class="actions">
+        <button id="testApiBtn" class="btn secondary" type="button">Test API</button>
+      </div>
+      <div id="apiTestStatus" class="status"></div>
     </section>
 
     <section id="tab-me" class="card" style="display: none;">
@@ -379,17 +485,16 @@
         <svg class="profile-logo" viewBox="0 0 512 512" aria-label="Raman Translation Logo">
           <defs>
             <radialGradient id="profGlow" cx="50%" cy="22%" r="65%">
-              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#05070c" stop-opacity="1" />
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#0b101b" stop-opacity="1" />
             </radialGradient>
           </defs>
-          <rect width="512" height="512" rx="116" fill="url(#profGlow)" />
-          <circle cx="256" cy="242" r="128" fill="#121826" stroke="#60a5fa" stroke-width="10" />
-          <g stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path d="M186 218h72M222 192v26c0 36-20 62-46 78" />
-            <path d="M286 296l40-100 40 100M299 266h54" />
+          <rect width="512" height="512" rx="124" fill="url(#profGlow)" />
+          <circle cx="256" cy="248" r="132" fill="#101827" stroke="#38bdf8" stroke-width="12" />
+          <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M184 220h74M221 192v28c0 38-21 66-50 84" />
+            <path d="M286 306l42-108 42 108M300 273h56" />
           </g>
-          <text x="256" y="446" text-anchor="middle" fill="#eef2f7" font-family="system-ui,sans-serif" font-size="38" font-weight="800">RAMAN</text>
         </svg>
         <div>
           <h3 id="profileTitle" style="margin:0 0 4px;">دەربارەی من</h3>
@@ -397,23 +502,15 @@
         </div>
       </div>
 
-      <div class="profile-row"><span id="lblName">ناڤ</span><strong>Raman Abdullkerim</strong></div>
-      <div class="profile-row"><span id="lblCity">جهـ</span><strong id="valCity">زاخۆ</strong></div>
+      <div class="profile-row"><span id="lblName">ناڤ</span><strong>Raman Abdulkeerim</strong></div>
+      <div class="profile-row"><span id="lblResident">ئاکنجیێ زاخۆ</span><strong>✓</strong></div>
       <div class="profile-row"><span id="lblAge">تەمەن</span><strong id="valAge">١٧ ساڵ</strong></div>
-      <div class="profile-row">
-        <span>TikTok</span>
-        <a href="https://www.tiktok.com/@ram4aan" target="_blank" rel="noopener noreferrer">@ram4aan</a>
-      </div>
-      <div class="actions" style="margin-top:14px;">
-        <button id="copyHandleBtn" class="btn secondary" type="button">کۆپیکردنا @ram4aan</button>
-      </div>
-      <div id="meStatus" class="status"></div>
     </section>
   </main>
 
   <div id="cinemaBackdrop" class="cinema-backdrop">
     <div id="cinemaText" class="cinema-text"></div>
-    <div class="actions" style="margin-top:24px;">
+    <div class="actions" style="margin-top:26px;">
       <button id="exitCinemaBtn" class="btn secondary" type="button">دەرکەفتن</button>
     </div>
   </div>
@@ -505,26 +602,26 @@
       ku: {
         dir: "rtl", navTranslate: "وەرگێڕان", navHistory: "مێژوو", navFav: "دڵخواز", navSettings: "ڕێکخستن", navMe: "من",
         searchPh: "گەڕان بۆ هەر زمانەکێ...", inputPh: "دەقەکەت لێرە بنووسە...", outputPh: "وەرگێڕان لێرە دەردەکەوێت...",
-        translateBtn: "وەرگێڕان", clearBtn: "پاککردنەوە", copyBtn: "کۆپی", speakBtn: "خوێندنەوە", favBtn: "دڵخواز ♥", cinemaBtn: "سینەمایی",
+        translateBtn: "وەرگێڕان", clearBtn: "پاککردنەوە", copyBtn: "کۆپی", captionBtn: "Caption", speakBtn: "خوێندنەوە", favBtn: "دڵخواز ♥", cinemaBtn: "سینەمایی",
         ready: "ئامادەیە.", translating: "وەردەگێڕدرێت...", done: "تەواو بوو.", error: "کێشە د وەرگێڕانێ دا چێبوو.",
-        copied: "کۆپی کرا.", savedFav: "ل دڵخوازان هاتە هەلگرتن.", clearHist: "پاککرنا مێژوویێ", clearFavs: "پاککرنا دڵخوازان",
+        copied: "کۆپی کرا.", captionCopied: "Caption کۆپی کرا.", savedFav: "ل دڵخوازان هاتە هەلگرتن.", clearHist: "پاککرنا مێژوویێ", clearFavs: "پاککرنا دڵخوازان",
         emptyHist: "هیچ مێژوویەک نینە.", emptyFavs: "هیچ دڵخوازەک نینە.", del: "سڕینەوە",
         themeLbl: "ڕەنگی ئەپ (Theme)", darkOpt: "تۆخ (Dark)", lightOpt: "سپی (Light)", langLbl: "زمانی ئەپ (Language)",
-        cipherLbl: "شێوازی کۆد", voiceLbl: "ستایلی دەنگ", profileTitle: "دەربارەی من", nameLbl: "ناڤ", cityLbl: "جهـ",
-        cityVal: "زاخۆ", ageLbl: "تەمەن", ageVal: "١٧ ساڵ", copyHandle: "کۆپیکردنا @ram4aan", handleCopied: "@ram4aan کۆپی کرا.",
-        exitCinema: "دەرکەفتن", moodNormal: "هەست: ئاسایی", moodRomantic: "هەست: ڕۆمانتیک", moodSad: "هەست: خەمگین"
+        cipherLbl: "شێوازی کۆد", voiceLbl: "ستایلی دەنگ", profileTitle: "دەربارەی من", nameLbl: "ناڤ", residentLbl: "ئاکنجیێ زاخۆ",
+        ageLbl: "تەمەن", ageVal: "١٧ ساڵ", exitCinema: "دەرکەفتن",
+        moodNormal: "هەست: ئاسایی", moodRomantic: "هەست: ڕۆمانتیک", moodSad: "هەست: خەمگین"
       },
       en: {
         dir: "ltr", navTranslate: "Translate", navHistory: "History", navFav: "Favorites", navSettings: "Settings", navMe: "Profile",
         searchPh: "Search any language...", inputPh: "Type your text here...", outputPh: "Translation appears here...",
-        translateBtn: "Translate", clearBtn: "Clear", copyBtn: "Copy", speakBtn: "Speak", favBtn: "Favorite ♥", cinemaBtn: "Cinema",
+        translateBtn: "Translate", clearBtn: "Clear", copyBtn: "Copy", captionBtn: "Caption", speakBtn: "Speak", favBtn: "Favorite ♥", cinemaBtn: "Cinema",
         ready: "Ready.", translating: "Translating...", done: "Done.", error: "Translation failed.",
-        copied: "Copied.", savedFav: "Saved to favorites.", clearHist: "Clear History", clearFavs: "Clear Favorites",
+        copied: "Copied.", captionCopied: "Caption copied.", savedFav: "Saved to favorites.", clearHist: "Clear History", clearFavs: "Clear Favorites",
         emptyHist: "No history yet.", emptyFavs: "No favorites yet.", del: "Delete",
         themeLbl: "App Theme", darkOpt: "Dark", lightOpt: "Light", langLbl: "App Language",
-        cipherLbl: "Cipher Mode", voiceLbl: "Voice Style", profileTitle: "About Me", nameLbl: "Name", cityLbl: "City",
-        cityVal: "Zakho", ageLbl: "Age", ageVal: "17 years", copyHandle: "Copy @ram4aan", handleCopied: "@ram4aan copied.",
-        exitCinema: "Exit", moodNormal: "Mood: Neutral", moodRomantic: "Mood: Romantic", moodSad: "Mood: Melancholic"
+        cipherLbl: "Cipher Mode", voiceLbl: "Voice Style", profileTitle: "About Me", nameLbl: "Name", residentLbl: "Resident of Zakho",
+        ageLbl: "Age", ageVal: "17 years", exitCinema: "Exit",
+        moodNormal: "Mood: Neutral", moodRomantic: "Mood: Romantic", moodSad: "Mood: Melancholic"
       }
     };
 
@@ -534,11 +631,13 @@
       "ا":"a","ئ":"î","ب":"b","پ":"p","ت":"t","ج":"c","چ":"ç","ح":"h","خ":"x","د":"d","ر":"r","ڕ":"rr","ز":"z","ژ":"j","س":"s","ش":"ş","ع":"'","غ":"ẍ","ف":"f","ڤ":"v","ق":"q","ک":"k","گ":"g","ل":"l","ڵ":"ll","م":"m","ن":"n","و":"w","ۆ":"o","ه":"h","ە":"e","ی":"y","ێ":"ê"
     };
 
+    const splashScreen = document.getElementById("splashScreen");
     const langSearch = document.getElementById("langSearch");
     const sourceLang = document.getElementById("sourceLang");
     const targetLang = document.getElementById("targetLang");
     const inputText = document.getElementById("inputText");
     const outputText = document.getElementById("outputText");
+    const translateBtn = document.getElementById("translateBtn");
     const cipherMode = document.getElementById("cipherMode");
     const voiceMood = document.getElementById("voiceMood");
     const themeSelect = document.getElementById("themeSelect");
@@ -554,6 +653,12 @@
     let currentMoodKey = "moodNormal";
     let currentUiLang = localStorage.getItem("raman_ui_lang") || "ku";
     let currentTheme = localStorage.getItem("raman_theme") || "dark";
+
+    function hideSplash() {
+      if (!splashScreen || splashScreen.classList.contains("hide")) return;
+      splashScreen.classList.add("hide");
+      setTimeout(() => splashScreen.remove(), 680);
+    }
 
     function getUiStrings(lang) {
       if (UI_PRESETS[lang]) return UI_PRESETS[lang];
@@ -578,7 +683,7 @@
       const tgtMatched = matched.filter(l => l.code !== "auto");
       const tgtList = tgtMatched.length ? tgtMatched : ALL_LANGS.filter(l => l.code !== "auto");
 
-      const prevSrc = sourceLang.value || "ku";
+      const prevSrc = sourceLang.value || "auto";
       const prevTgt = targetLang.value || "en";
 
       sourceLang.innerHTML = srcList.map(l => `<option value="${l.code}">${l.name}</option>`).join("");
@@ -620,9 +725,10 @@
       langSearch.placeholder = t.searchPh;
       inputText.placeholder = t.inputPh;
       outputText.placeholder = t.outputPh;
-      document.getElementById("translateBtn").textContent = t.translateBtn;
+      translateBtn.textContent = t.translateBtn;
       document.getElementById("clearBtn").textContent = t.clearBtn;
       document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("captionBtn").textContent = t.captionBtn;
       document.getElementById("speakBtn").textContent = t.speakBtn;
       document.getElementById("favBtn").textContent = t.favBtn;
       document.getElementById("cinemaBtn").textContent = t.cinemaBtn;
@@ -630,11 +736,9 @@
       document.getElementById("clearFavsBtn").textContent = t.clearFavs;
       document.getElementById("profileTitle").textContent = t.profileTitle;
       document.getElementById("lblName").textContent = t.nameLbl;
-      document.getElementById("lblCity").textContent = t.cityLbl;
-      document.getElementById("valCity").textContent = t.cityVal;
+      document.getElementById("lblResident").textContent = t.residentLbl;
       document.getElementById("lblAge").textContent = t.ageLbl;
       document.getElementById("valAge").textContent = t.ageVal;
-      document.getElementById("copyHandleBtn").textContent = t.copyHandle;
       document.getElementById("exitCinemaBtn").textContent = t.exitCinema;
 
       document.querySelector('label[for="themeSelect"]').textContent = t.themeLbl;
@@ -682,12 +786,12 @@
 
     function detectMood(text) {
       if (/عشق|حەز|دل|یار|شەو|love|heart|night/i.test(text)) {
-        return { key: "moodRomantic", glow: "rgba(236, 72, 153, 0.20)" };
+        return { key: "moodRomantic", glow: "rgba(236, 72, 153, 0.22)" };
       }
       if (/خەم|گریان|تەنیا|sad|cry|alone/i.test(text)) {
-        return { key: "moodSad", glow: "rgba(99, 102, 241, 0.20)" };
+        return { key: "moodSad", glow: "rgba(99, 102, 241, 0.22)" };
       }
-      return { key: "moodNormal", glow: "rgba(59, 130, 246, 0.14)" };
+      return { key: "moodNormal", glow: "rgba(56, 189, 248, 0.18)" };
     }
 
     function applyCipher(text, mode) {
@@ -698,47 +802,117 @@
       return text;
     }
 
+    function normalizeDetectedCode(code) {
+      if (!code) return null;
+      const c = String(code).trim().toLowerCase();
+      if (c === "ckb" || c === "kmr" || c === "ku") return "ku";
+      if (c === "zh" || c === "zh-cn" || c === "zh-hans") return "zh-CN";
+      const match = ALL_LANGS.find(l => l.code.toLowerCase() === c);
+      return match ? match.code : null;
+    }
+
+    function syncDetectedSourceLang(detectedCode) {
+      const mapped = normalizeDetectedCode(detectedCode);
+      if (!mapped || mapped === "auto") return null;
+
+      if (![...sourceLang.options].some(opt => opt.value === mapped)) {
+        populateLangSelects(langSearch.value);
+      }
+      if ([...sourceLang.options].some(opt => opt.value === mapped)) {
+        sourceLang.value = mapped;
+      }
+
+      if (targetLang.value === mapped) {
+        const fallbackTarget = mapped === "ku" ? "en" : "ku";
+        if ([...targetLang.options].some(opt => opt.value === fallbackTarget)) {
+          targetLang.value = fallbackTarget;
+        }
+      }
+
+      applyTextDirs();
+      return mapped;
+    }
+
+    async function fetchWithTimeout(url, ms = 5000) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { signal: ctrl.signal });
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function tryMyMemory(q, s, t) {
+      const pair = `${s === "auto" ? "en" : s}|${t}`;
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(pair)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error("mm");
+      const data = await res.json();
+      const text = (data?.responseData?.translatedText || "").trim();
+      if (!text || /MYMEMORY WARNING/i.test(text)) throw new Error("mm-empty");
+      const detected = data?.responseData?.detectedLanguage || data?.matches?.[0]?.source || null;
+      return { text, detected };
+    }
+
+    async function tryGoogleGtx(q, s, t) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(s)}&tl=${encodeURIComponent(t)}&dt=t&q=${encodeURIComponent(q)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error("gtx");
+      const data = await res.json();
+      const text = (Array.isArray(data?.[0]) ? data[0] : [])
+        .map(part => (Array.isArray(part) ? part[0] : ""))
+        .join("")
+        .trim();
+      if (!text) throw new Error("gtx-empty");
+      const detected = typeof data?.[2] === "string" ? data[2] : null;
+      return { text, detected };
+    }
+
+    async function tryLingva(q, s, t) {
+      const url = `https://lingva.ml/api/v1/${encodeURIComponent(s)}/${encodeURIComponent(t)}/${encodeURIComponent(q)}`;
+      const res = await fetchWithTimeout(url);
+      if (!res.ok) throw new Error("lingva");
+      const data = await res.json();
+      const text = (data?.translation || "").trim();
+      if (!text) throw new Error("lingva-empty");
+      return { text, detected: null };
+    }
+
     async function translateText(q, sl, tl) {
       const norm = (code) => (code === "zh-CN" ? "zh" : code);
       const s = norm(sl);
       const t = norm(tl);
 
-      // 1) MyMemory API (بێی کلیل، دگەل پشکنینا ئەنجامێ ڕاستەقینە)
-      try {
-        const pair = `${s === "auto" ? "en" : s}|${t}`;
-        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(pair)}`;
-        const mmRes = await fetch(mmUrl);
-        if (mmRes.ok) {
-          const mmData = await mmRes.json();
-          const text = (mmData?.responseData?.translatedText || "").trim();
-          if (text && !/MYMEMORY WARNING/i.test(text)) {
-            return { text, provider: "MyMemory" };
+      if (s === "auto") {
+        try {
+          const g = await tryGoogleGtx(q, "auto", t);
+          const synced = syncDetectedSourceLang(g.detected);
+          if (synced && synced === targetLang.value) {
+            const retryTarget = synced === "ku" ? "en" : "ku";
+            const g2 = await tryGoogleGtx(q, synced, retryTarget);
+            return { text: g2.text, provider: "Google GTX", detected: synced };
           }
-        }
-      } catch (_) {}
+          return { text: g.text, provider: "Google GTX", detected: synced };
+        } catch (_) {}
+      }
 
-      // 2) Google gtx endpoint
-      try {
-        const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(s)}&tl=${encodeURIComponent(t)}&dt=t&q=${encodeURIComponent(q)}`;
-        const gRes = await fetch(gUrl);
-        if (gRes.ok) {
-          const gData = await gRes.json();
-          const out = (Array.isArray(gData?.[0]) ? gData[0] : [])
-            .map(part => (Array.isArray(part) ? part[0] : ""))
-            .join("")
-            .trim();
-          if (out) return { text: out, provider: "Google GTX" };
-        }
-      } catch (_) {}
+      if (s !== "auto" && s === t) return { text: q, provider: "Same Lang", detected: s };
 
-      // 3) Lingva Translate mirror fallback
-      const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(s)}/${encodeURIComponent(t)}/${encodeURIComponent(q)}`;
-      const lRes = await fetch(lUrl);
-      if (!lRes.ok) throw new Error("All providers failed");
-      const lData = await lRes.json();
-      const lText = (lData?.translation || "").trim();
-      if (!lText) throw new Error("Empty translation");
-      return { text: lText, provider: "Lingva" };
+      const providers = [
+        { name: "MyMemory", fn: () => tryMyMemory(q, s, t) },
+        { name: "Google GTX", fn: () => tryGoogleGtx(q, s, t) },
+        { name: "Lingva", fn: () => tryLingva(q, s, t) }
+      ];
+
+      for (const p of providers) {
+        try {
+          const res = await p.fn();
+          const synced = s === "auto" ? syncDetectedSourceLang(res.detected) : null;
+          return { text: res.text, provider: p.name, detected: synced };
+        } catch (_) {}
+      }
+      throw new Error("All providers failed");
     }
 
     function setActiveTab(btn) {
@@ -769,24 +943,27 @@
       applyTextDirs();
     });
 
-    document.getElementById("translateBtn").addEventListener("click", async () => {
+    translateBtn.addEventListener("click", async () => {
       const q = inputText.value.trim();
       if (!q) return;
       const t = getUiStrings(currentUiLang);
       const mood = detectMood(q);
       currentMoodKey = mood.key;
       moodBadge.textContent = t[currentMoodKey];
-      document.documentElement.style.setProperty("--mood-glow", mood.glow);
+      document.documentElement.style.setProperty("--glow", mood.glow);
       statusText.textContent = t.translating;
+      translateBtn.disabled = true;
 
       try {
         const mode = cipherMode.value;
         let out = "";
         let provider = "Cipher";
+        let detected = null;
         if (mode === "none") {
           const res = await translateText(q, sourceLang.value, targetLang.value);
           out = res.text;
           provider = res.provider;
+          detected = res.detected;
         } else {
           out = applyCipher(q, mode);
         }
@@ -795,10 +972,30 @@
         hist.unshift({ src: q, tgt: out, pair: `${sourceLang.value} → ${targetLang.value} (${provider})` });
         saveList("raman_hist", hist);
         renderLists();
-        statusText.textContent = `${t.done} (${provider})`;
+        const detLabel = detected ? ` • ${detected}` : "";
+        statusText.textContent = `${t.done} (${provider}${detLabel})`;
       } catch {
         statusText.textContent = t.error;
+      } finally {
+        translateBtn.disabled = false;
       }
+    });
+
+    document.getElementById("testApiBtn").addEventListener("click", async () => {
+      const outEl = document.getElementById("apiTestStatus");
+      outEl.textContent = "Testing...";
+      const checks = [
+        ["MyMemory", () => tryMyMemory("hello", "en", "ar")],
+        ["Google GTX", () => tryGoogleGtx("hello", "en", "ar")],
+        ["Lingva", () => tryLingva("hello", "en", "ar")]
+      ];
+      const results = await Promise.all(
+        checks.map(async ([name, fn]) => {
+          try { await fn(); return `${name}: OK`; }
+          catch { return `${name}: Fail`; }
+        })
+      );
+      outEl.textContent = results.join(" • ");
     });
 
     document.getElementById("speakBtn").addEventListener("click", () => {
@@ -829,6 +1026,15 @@
       statusText.textContent = getUiStrings(currentUiLang).copied;
     });
 
+    document.getElementById("captionBtn").addEventListener("click", async () => {
+      if (!outputText.value.trim()) return;
+      const lines = outputText.value.trim().split(/\s+/);
+      const chunks = [];
+      for (let i = 0; i < lines.length; i += 6) chunks.push(lines.slice(i, i + 6).join(" "));
+      await navigator.clipboard.writeText(chunks.join("\n"));
+      statusText.textContent = getUiStrings(currentUiLang).captionCopied;
+    });
+
     document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("raman_hist"); renderLists(); });
     document.getElementById("clearFavsBtn").addEventListener("click", () => { localStorage.removeItem("raman_favs"); renderLists(); });
 
@@ -850,11 +1056,6 @@
       renderLists();
     });
 
-    document.getElementById("copyHandleBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText("@ram4aan");
-      document.getElementById("meStatus").textContent = getUiStrings(currentUiLang).handleCopied;
-    });
-
     document.getElementById("cinemaBtn").addEventListener("click", () => {
       if (!outputText.value) return;
       document.getElementById("cinemaText").textContent = outputText.value;
@@ -868,6 +1069,11 @@
     applyTheme(currentTheme);
     applyLanguage(currentUiLang);
     setActiveTab(navButtons[0]);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const splashDelay = reduceMotion ? 250 : 1250;
+    window.addEventListener("load", () => setTimeout(hideSplash, splashDelay));
+    setTimeout(hideSplash, 2600);
   </script>
 </body>
 </html>
