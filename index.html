@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Raman Translation</title>
   <meta name="theme-color" content="#05060a" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='22%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8' stop-opacity='.45'/%3E%3Cstop offset='60%25' stop-color='%230b101b'/%3E%3Cstop offset='100%25' stop-color='%2305070c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='124' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='248' r='132' fill='%23101827' stroke='%2338bdf8' stroke-width='12'/%3E%3Cg stroke='%23fff' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M184 220h74M221 192v28c0 38-21 66-50 84'/%3E%3Cpath d='M286 306l42-108 42 108M300 273h56'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
@@ -181,6 +182,15 @@
 
     textarea { min-height: 150px; resize: vertical; line-height: 1.72; }
 
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     .swap {
       background: var(--surface-2);
       color: var(--text);
@@ -228,6 +238,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
+      cursor: pointer;
     }
     .item small { color: var(--muted); display: block; margin-top: 5px; }
 
@@ -239,7 +250,24 @@
       padding: 5px 10px;
       cursor: pointer;
       font-size: 0.78rem;
+      flex-shrink: 0;
     }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+    .stat-box span { color: var(--muted); font-size: 0.78rem; }
 
     .profile-hero {
       display: flex;
@@ -407,6 +435,10 @@
       <div class="grid-2">
         <div>
           <textarea id="inputText" placeholder="دەقەکەت لێرە بنووسە..."></textarea>
+          <div class="meta-line">
+            <span id="inputCount">0 پەیڤ • 0 پیت</span>
+            <button id="demoBtn" class="mini-del" type="button">تاقیکرنا خێرا</button>
+          </div>
           <div class="actions">
             <button id="translateBtn" class="btn" type="button">وەرگێڕان</button>
             <button id="clearBtn" class="btn secondary" type="button">پاککردنەوە</button>
@@ -414,8 +446,13 @@
         </div>
         <div>
           <textarea id="outputText" readonly placeholder="وەرگێڕان لێرە دەردەکەوێت..."></textarea>
+          <div class="meta-line">
+            <span id="outputCount">0 پەیڤ • 0 پیت</span>
+            <span id="providerTag">Free API</span>
+          </div>
           <div class="actions">
             <button id="copyBtn" class="btn secondary" type="button">کۆپی</button>
+            <button id="shareBtn" class="btn secondary" type="button">هاوبەشی</button>
             <button id="captionBtn" class="btn secondary" type="button">Caption</button>
             <button id="speakBtn" class="btn secondary" type="button">خوێندنەوە</button>
             <button id="favBtn" class="btn secondary" type="button">دڵخواز ♥</button>
@@ -427,6 +464,9 @@
     </section>
 
     <section id="tab-history" class="card" style="display: none;">
+      <div class="search-box">
+        <input id="historySearch" type="search" placeholder="گەڕان د مێژوویێ دا..." />
+      </div>
       <div class="actions" style="margin-top:0; margin-bottom:14px;">
         <button id="clearHistoryBtn" class="btn secondary" type="button">پاککرنا مێژوویێ</button>
       </div>
@@ -434,6 +474,9 @@
     </section>
 
     <section id="tab-favorites" class="card" style="display: none;">
+      <div class="search-box">
+        <input id="favSearch" type="search" placeholder="گەڕان د دڵخوازان دا..." />
+      </div>
       <div class="actions" style="margin-top:0; margin-bottom:14px;">
         <button id="clearFavsBtn" class="btn secondary" type="button">پاککرنا دڵخوازان</button>
       </div>
@@ -441,6 +484,12 @@
     </section>
 
     <section id="tab-settings" class="card" style="display: none;">
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="statTranslations">0</strong><span>وەرگێڕان</span></div>
+        <div class="stat-box"><strong id="statHistory">0</strong><span>مێژوو</span></div>
+        <div class="stat-box"><strong id="statFavs">0</strong><span>دڵخواز</span></div>
+      </div>
+
       <div class="setting-group">
         <label class="setting-label" for="themeSelect">ڕەنگی ئەپ (Theme)</label>
         <select id="themeSelect">
@@ -476,6 +525,10 @@
 
       <div class="actions">
         <button id="testApiBtn" class="btn secondary" type="button">Test API</button>
+        <button id="exportBtn" class="btn secondary" type="button">Export JSON</button>
+        <button id="importBtn" class="btn secondary" type="button">Import JSON</button>
+        <button id="resetAllBtn" class="btn secondary" type="button">Reset All</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none;" />
       </div>
       <div id="apiTestStatus" class="status"></div>
     </section>
@@ -602,7 +655,7 @@
       ku: {
         dir: "rtl", navTranslate: "وەرگێڕان", navHistory: "مێژوو", navFav: "دڵخواز", navSettings: "ڕێکخستن", navMe: "من",
         searchPh: "گەڕان بۆ هەر زمانەکێ...", inputPh: "دەقەکەت لێرە بنووسە...", outputPh: "وەرگێڕان لێرە دەردەکەوێت...",
-        translateBtn: "وەرگێڕان", clearBtn: "پاککردنەوە", copyBtn: "کۆپی", captionBtn: "Caption", speakBtn: "خوێندنەوە", favBtn: "دڵخواز ♥", cinemaBtn: "سینەمایی",
+        translateBtn: "وەرگێڕان", clearBtn: "پاککردنەوە", copyBtn: "کۆپی", shareBtn: "هاوبەشی", captionBtn: "Caption", speakBtn: "خوێندنەوە", favBtn: "دڵخواز ♥", cinemaBtn: "سینەمایی",
         ready: "ئامادەیە.", translating: "وەردەگێڕدرێت...", done: "تەواو بوو.", error: "کێشە د وەرگێڕانێ دا چێبوو.",
         copied: "کۆپی کرا.", captionCopied: "Caption کۆپی کرا.", savedFav: "ل دڵخوازان هاتە هەلگرتن.", clearHist: "پاککرنا مێژوویێ", clearFavs: "پاککرنا دڵخوازان",
         emptyHist: "هیچ مێژوویەک نینە.", emptyFavs: "هیچ دڵخوازەک نینە.", del: "سڕینەوە",
@@ -614,7 +667,7 @@
       en: {
         dir: "ltr", navTranslate: "Translate", navHistory: "History", navFav: "Favorites", navSettings: "Settings", navMe: "Profile",
         searchPh: "Search any language...", inputPh: "Type your text here...", outputPh: "Translation appears here...",
-        translateBtn: "Translate", clearBtn: "Clear", copyBtn: "Copy", captionBtn: "Caption", speakBtn: "Speak", favBtn: "Favorite ♥", cinemaBtn: "Cinema",
+        translateBtn: "Translate", clearBtn: "Clear", copyBtn: "Copy", shareBtn: "Share", captionBtn: "Caption", speakBtn: "Speak", favBtn: "Favorite ♥", cinemaBtn: "Cinema",
         ready: "Ready.", translating: "Translating...", done: "Done.", error: "Translation failed.",
         copied: "Copied.", captionCopied: "Caption copied.", savedFav: "Saved to favorites.", clearHist: "Clear History", clearFavs: "Clear Favorites",
         emptyHist: "No history yet.", emptyFavs: "No favorites yet.", del: "Delete",
@@ -633,6 +686,8 @@
 
     const splashScreen = document.getElementById("splashScreen");
     const langSearch = document.getElementById("langSearch");
+    const historySearch = document.getElementById("historySearch");
+    const favSearch = document.getElementById("favSearch");
     const sourceLang = document.getElementById("sourceLang");
     const targetLang = document.getElementById("targetLang");
     const inputText = document.getElementById("inputText");
@@ -644,15 +699,33 @@
     const uiLangSelect = document.getElementById("uiLangSelect");
     const statusText = document.getElementById("statusText");
     const moodBadge = document.getElementById("moodBadge");
+    const providerTag = document.getElementById("providerTag");
     const navButtons = [...document.querySelectorAll(".nav-btn")];
     const navIndicator = document.getElementById("navIndicator");
 
     const loadList = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
-    const saveList = (k, v) => localStorage.setItem(k, JSON.stringify(v.slice(0, 50)));
+    const saveList = (k, v) => localStorage.setItem(k, JSON.stringify(v.slice(0, 80)));
 
     let currentMoodKey = "moodNormal";
     let currentUiLang = localStorage.getItem("raman_ui_lang") || "ku";
     let currentTheme = localStorage.getItem("raman_theme") || "dark";
+    let totalTranslations = Number(localStorage.getItem("raman_total_tr") || "0");
+
+    function updateCounts() {
+      const count = (txt) => {
+        const s = txt.trim();
+        const words = s ? s.split(/\s+/).length : 0;
+        return `${words} پەیڤ • ${txt.length} پیت`;
+      };
+      document.getElementById("inputCount").textContent = count(inputText.value);
+      document.getElementById("outputCount").textContent = count(outputText.value);
+    }
+
+    function updateStats() {
+      document.getElementById("statTranslations").textContent = String(totalTranslations);
+      document.getElementById("statHistory").textContent = String(loadList("raman_hist").length);
+      document.getElementById("statFavs").textContent = String(loadList("raman_favs").length);
+    }
 
     function hideSplash() {
       if (!splashScreen || splashScreen.classList.contains("hide")) return;
@@ -728,6 +801,7 @@
       translateBtn.textContent = t.translateBtn;
       document.getElementById("clearBtn").textContent = t.clearBtn;
       document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("shareBtn").textContent = t.shareBtn;
       document.getElementById("captionBtn").textContent = t.captionBtn;
       document.getElementById("speakBtn").textContent = t.speakBtn;
       document.getElementById("favBtn").textContent = t.favBtn;
@@ -751,6 +825,7 @@
       moodBadge.textContent = t[currentMoodKey];
       statusText.textContent = t.ready;
       renderLists();
+      updateStats();
     }
 
     function applyTheme(theme) {
@@ -762,23 +837,31 @@
 
     function renderLists() {
       const t = getUiStrings(currentUiLang);
-      const h = loadList("raman_hist");
-      const f = loadList("raman_favs");
+      const hq = (historySearch.value || "").trim().toLowerCase();
+      const fq = (favSearch.value || "").trim().toLowerCase();
+
+      const h = loadList("raman_hist")
+        .map((x, i) => ({ ...x, i }))
+        .filter(x => !hq || x.src.toLowerCase().includes(hq) || x.tgt.toLowerCase().includes(hq));
+
+      const f = loadList("raman_favs")
+        .map((x, i) => ({ ...x, i }))
+        .filter(x => !fq || x.src.toLowerCase().includes(fq) || x.tgt.toLowerCase().includes(fq));
 
       document.getElementById("historyList").innerHTML = h.length
-        ? h.map((x, i) => `
-            <div class="item">
+        ? h.map(x => `
+            <div class="item" data-load-src="${encodeURIComponent(x.src)}" data-load-tgt="${encodeURIComponent(x.tgt)}">
               <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
-              <button class="mini-del" data-del-hist="${i}" type="button">${t.del}</button>
+              <button class="mini-del" data-del-hist="${x.i}" type="button">${t.del}</button>
             </div>
           `).join("")
         : `<div class="status">${t.emptyHist}</div>`;
 
       document.getElementById("favoritesList").innerHTML = f.length
-        ? f.map((x, i) => `
-            <div class="item">
+        ? f.map(x => `
+            <div class="item" data-load-src="${encodeURIComponent(x.src)}" data-load-tgt="${encodeURIComponent(x.tgt)}">
               <div><strong>${x.src}</strong><div>${x.tgt}</div><small>${x.pair}</small></div>
-              <button class="mini-del" data-del-fav="${i}" type="button">${t.del}</button>
+              <button class="mini-del" data-del-fav="${x.i}" type="button">${t.del}</button>
             </div>
           `).join("")
         : `<div class="status">${t.emptyFavs}</div>`;
@@ -930,10 +1013,23 @@
     navButtons.forEach(btn => btn.addEventListener("click", () => setActiveTab(btn)));
 
     langSearch.addEventListener("input", (e) => populateLangSelects(e.target.value));
+    historySearch.addEventListener("input", renderLists);
+    favSearch.addEventListener("input", renderLists);
+    inputText.addEventListener("input", updateCounts);
+    outputText.addEventListener("input", updateCounts);
     sourceLang.addEventListener("change", applyTextDirs);
     targetLang.addEventListener("change", applyTextDirs);
     themeSelect.addEventListener("change", (e) => applyTheme(e.target.value));
     uiLangSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+
+    document.getElementById("demoBtn").addEventListener("click", () => {
+      sourceLang.value = "auto";
+      targetLang.value = "en";
+      inputText.value = "سڵاو، ئەڤرۆ کەشوهەوا ل زاخۆ زۆر خوشە.";
+      applyTextDirs();
+      updateCounts();
+      translateBtn.click();
+    });
 
     document.getElementById("swapBtn").addEventListener("click", () => {
       if (sourceLang.value === "auto") return;
@@ -968,10 +1064,18 @@
           out = applyCipher(q, mode);
         }
         outputText.value = out;
+        providerTag.textContent = provider;
+        updateCounts();
+
+        totalTranslations += 1;
+        localStorage.setItem("raman_total_tr", String(totalTranslations));
+
         const hist = loadList("raman_hist");
         hist.unshift({ src: q, tgt: out, pair: `${sourceLang.value} → ${targetLang.value} (${provider})` });
         saveList("raman_hist", hist);
         renderLists();
+        updateStats();
+
         const detLabel = detected ? ` • ${detected}` : "";
         statusText.textContent = `${t.done} (${provider}${detLabel})`;
       } catch {
@@ -998,6 +1102,67 @@
       outEl.textContent = results.join(" • ");
     });
 
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = {
+        theme: currentTheme,
+        uiLang: currentUiLang,
+        totalTranslations,
+        history: loadList("raman_hist"),
+        favorites: loadList("raman_favs")
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "raman-translation-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("apiTestStatus").textContent = "Backup exported.";
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.history)) saveList("raman_hist", data.history);
+        if (Array.isArray(data.favorites)) saveList("raman_favs", data.favorites);
+        if (typeof data.totalTranslations === "number") {
+          totalTranslations = data.totalTranslations;
+          localStorage.setItem("raman_total_tr", String(totalTranslations));
+        }
+        if (data.theme) applyTheme(data.theme);
+        if (data.uiLang) applyLanguage(data.uiLang);
+        renderLists();
+        updateStats();
+        document.getElementById("apiTestStatus").textContent = "Backup imported.";
+      } catch {
+        document.getElementById("apiTestStatus").textContent = "Invalid JSON file.";
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      ["raman_hist", "raman_favs", "raman_total_tr"].forEach(k => localStorage.removeItem(k));
+      totalTranslations = 0;
+      renderLists();
+      updateStats();
+      document.getElementById("apiTestStatus").textContent = "Reset complete.";
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (!outputText.value) return;
+      if (navigator.share) {
+        try { await navigator.share({ title: "Raman Translation", text: outputText.value }); return; } catch (_) {}
+      }
+      await navigator.clipboard.writeText(outputText.value);
+      statusText.textContent = getUiStrings(currentUiLang).copied;
+    });
+
     document.getElementById("speakBtn").addEventListener("click", () => {
       if (!outputText.value || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -1015,10 +1180,16 @@
       favs.unshift({ src: inputText.value.trim(), tgt: outputText.value.trim(), pair: `${sourceLang.value} → ${targetLang.value}` });
       saveList("raman_favs", favs);
       renderLists();
+      updateStats();
       statusText.textContent = t.savedFav;
     });
 
-    document.getElementById("clearBtn").addEventListener("click", () => { inputText.value = ""; outputText.value = ""; });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      inputText.value = "";
+      outputText.value = "";
+      providerTag.textContent = "Free API";
+      updateCounts();
+    });
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       if (!outputText.value) return;
@@ -1035,26 +1206,33 @@
       statusText.textContent = getUiStrings(currentUiLang).captionCopied;
     });
 
-    document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("raman_hist"); renderLists(); });
-    document.getElementById("clearFavsBtn").addEventListener("click", () => { localStorage.removeItem("raman_favs"); renderLists(); });
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("raman_hist"); renderLists(); updateStats(); });
+    document.getElementById("clearFavsBtn").addEventListener("click", () => { localStorage.removeItem("raman_favs"); renderLists(); updateStats(); });
 
-    document.getElementById("historyList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-del-hist]");
-      if (!btn) return;
-      const h = loadList("raman_hist");
-      h.splice(Number(btn.dataset.delHist), 1);
-      saveList("raman_hist", h);
-      renderLists();
-    });
+    const bindListClick = (listId, key) => {
+      document.getElementById(listId).addEventListener("click", (e) => {
+        const del = e.target.closest("[data-del-hist], [data-del-fav]");
+        if (del) {
+          e.stopPropagation();
+          const idx = Number(del.dataset.delHist ?? del.dataset.delFav);
+          const arr = loadList(key);
+          arr.splice(idx, 1);
+          saveList(key, arr);
+          renderLists();
+          updateStats();
+          return;
+        }
+        const item = e.target.closest(".item[data-load-src]");
+        if (!item) return;
+        inputText.value = decodeURIComponent(item.dataset.loadSrc || "");
+        outputText.value = decodeURIComponent(item.dataset.loadTgt || "");
+        updateCounts();
+        setActiveTab(navButtons[0]);
+      });
+    };
 
-    document.getElementById("favoritesList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-del-fav]");
-      if (!btn) return;
-      const f = loadList("raman_favs");
-      f.splice(Number(btn.dataset.delFav), 1);
-      saveList("raman_favs", f);
-      renderLists();
-    });
+    bindListClick("historyList", "raman_hist");
+    bindListClick("favoritesList", "raman_favs");
 
     document.getElementById("cinemaBtn").addEventListener("click", () => {
       if (!outputText.value) return;
@@ -1068,7 +1246,15 @@
     populateLangSelects();
     applyTheme(currentTheme);
     applyLanguage(currentUiLang);
+    updateCounts();
+    updateStats();
     setActiveTab(navButtons[0]);
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const splashDelay = reduceMotion ? 250 : 1250;
